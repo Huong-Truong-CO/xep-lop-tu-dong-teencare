@@ -46,7 +46,7 @@ Chi tiết rule: [`docs/rules.md`](docs/rules.md) · hướng dẫn cho bot: [`p
 **Lịch chạy.**
 - Máy xếp lớp (có sẵn, không thuộc repo này): quét **30 phút/lần, 24/7**.
 - Bot (giai đoạn nháp): chạy theo lô khi CO giao việc (Checkpoint 2 chạy 10–20 ticket/lượt; giới hạn thiết kế ≤ 30 ticket/lượt). Tin gửi PH chỉ trong khung 8h–22h (khi sang giai đoạn tự gửi).
-- TODO (CO xác nhận): chu kỳ poll ticket định kỳ khi chuyển sang tự động.
+- Khi chuyển sang tự động (CO xác nhận): bot quét ticket mới **30 phút/lần**, cùng chu kỳ check tin PH phản hồi trên Pancake.
 
 **Chạy thử không cần DB/token (dữ liệu tổng hợp):**
 

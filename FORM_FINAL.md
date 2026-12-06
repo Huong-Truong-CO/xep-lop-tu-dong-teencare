@@ -21,7 +21,7 @@ Bộ kiểm 20 ca cũ đã chốt tay (17 ca xếp mới + 3 ca đổi lịch), 
 
 **Ai dùng:** CO vận hành lớp (duyệt nháp, gửi tin, bấm «Xếp lớp»); đội kỹ thuật giữ máy xếp lớp và quyền DB.
 
-**Lịch chạy:** máy xếp lớp quét 30 phút/lần 24/7; bot chạy theo lô khi CO giao (≤ 30 ticket/lượt), tin PH chỉ gửi 8h–22h khi sang giai đoạn tự gửi. *(TODO: CO xác nhận chu kỳ poll ticket khi chuyển sang tự động.)*
+**Lịch chạy:** máy xếp lớp quét 30 phút/lần 24/7; bot chạy theo lô khi CO giao (≤ 30 ticket/lượt), tin PH chỉ gửi 8h–22h khi sang giai đoạn tự gửi. Khi chuyển sang tự động: bot quét ticket mới **30 phút/lần**, cùng chu kỳ check tin PH phản hồi trên Pancake.
 
 ## 3) Phút làm tay (CO xác nhận)
 
