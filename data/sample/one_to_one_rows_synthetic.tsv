@@ -1,0 +1,4 @@
+loai	n_hs_tim_thay	mentor_ob	ob_loai_ly_do	thu_iso	gio	n_mentor	mentors	buoi_dau	co_mentor_ob	mentor_cu	co_mentor_cu	pkg_start	n_ghi_danh_bo_qua
+meta	1	MT-DEMO-OB		0		0			False		False		0
+slot	0			6	15:00	3	MT-DEMO-A;MT-DEMO-B;MT-DEMO-C	2026-12-19T15:00	False		False		0
+slot	0			6	15:30	2	MT-DEMO-A;MT-DEMO-B	2026-12-19T15:30	False		False		0

@@ -1,0 +1,15 @@
+# bí mật
+.env
+*.env
+secrets/
+# dữ liệu thật / kết quả truy vấn
+*.tsv
+!data/sample/*_synthetic.tsv
+*.zip
+instance/
+.venv/
+venv/
+__pycache__/
+*.pyc
+# ảnh/video demo có thể chứa dữ liệu thật: chỉ commit sau khi đã che
+docs/screenshots/_raw/

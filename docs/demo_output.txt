@@ -1,0 +1,19 @@
+1) Báo cáo OB mẫu : Mentor 1-1: thứ 7, 3-3h30. KNS: thứ 3, 20h.
+2) JSON rút lịch  : {"student_id": "HS_DEMO", "reason_for_reschedule": "KNS: không có lớp khối 4-6 T3 20:00", "per_part": {"1-1": {"preferred_days": ["T7"], "preferred_time_slots": ["15:00-15:30"]}, "KNS": {"preferred_days": ["T3"], "preferred_time_slots": ["20:00-21:00"]}}, "need_clarify": false}
+3) lay_lich_trong 1-1 : ok - mentor_khac_ranh_dung_khung - [('T7', '15:00', 3)]
+   lay_lich_trong KNS : no_match - khối 4-6 - khung khác còn chỗ: [('T2', '20:00', '8/10'), ('T5', '20:00', '9/10'), ('T7', '20:00', '7/10'), ('CN', '09:00', '6/10')]
+4) Đề xuất:
+   1-1  -> XẾP LUÔN T7 15:00 (mentor khác rảnh đúng giờ)
+   KNS  -> DEAL PH: gửi toàn bộ lớp cùng khối còn chỗ (mẫu M04); không tự xếp khung gần nhất
+   Nháp tin PH:
+   | Cô chào ba mẹ bạn {HS} ạ,
+   | Buổi Mentor 1-1 của con đã xếp được đúng khung thứ 7 15:00 ba mẹ chọn ạ.
+   | Cô rất xin lỗi ba mẹ, lớp Kỹ năng sống khung thứ 3 20:00 hiện không còn lớp trống, mong ba mẹ thông cảm giúp cô ạ.
+   | Cô gửi ba mẹ toàn bộ các lớp cùng khối còn chỗ:
+   | 1. T2, 20:00–21:00
+   | 2. T5, 20:00–21:00
+   | 3. T7, 20:00–21:00
+   | 4. CN, 09:00–10:00
+   | Ba mẹ thấy lớp nào tiện thì nhắn cô nhé.
+5) Nháp note ticket: Đã nhắn PH: "<tin trên>" - chờ phản hồi | Đã xếp lớp <mã lớp 1-1 do máy tạo> - lịch thứ 7, 15:00–15:30
+6) Chế độ hiện tại: CHỈ NHÁP – tự gửi tin / tự tạo lớp / tự note-resolve = 0
