@@ -1,6 +1,6 @@
 # Prompt rút lịch rảnh (bước «parser»): báo cáo OB + tin PH → JSON
 
-> **Trạng thái / trung thực:** đây là prompt **đặc tả** do dự án viết từ bước 3 của pipeline (xem `prompts/bot_instructions.md`). Ở Checkpoint 2, việc rút lịch do agent (LLM) làm trực tiếp trong phiên làm việc theo đặc tả này, rồi kết quả được ghi vào bộ ca kiểm; **chưa có script gọi API LLM riêng được lưu trong repo** (TODO: đóng gói thành hàm `parse_ob_ph(text) -> dict` gọi LLM với prompt này nếu cần chạy tự động). Phần chuẩn hoá giờ (sáng/chiều) đã là code thật: `src/parse_gio.py`.
+> **Trạng thái / trung thực:** prompt này được dùng thật trong hàm [`src/parse_ob_ph.py`](../src/parse_ob_ph.py): `parse_ob_ph(text)` nạp nguyên văn khối «System prompt» dưới đây, gọi LLM (API kiểu OpenAI, JSON mode) khi có biến `LLM_API_KEY`, rồi kiểm schema và chuẩn hoá giờ bằng `src/parse_gio.py`. Không có key thì hàm chạy luật offline (regex thứ/giờ), kết quả ghi `"_source": "offline_rules"` và không chắc thì `need_clarify=true` – luật này đơn giản hơn LLM nhiều. Ở Checkpoint 2, các ca trong bộ kiểm được agent (LLM) rút lịch trực tiếp theo đúng prompt này.
 
 ## System prompt
 

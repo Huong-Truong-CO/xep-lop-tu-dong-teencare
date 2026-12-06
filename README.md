@@ -53,7 +53,11 @@ Chi tiết rule: [`docs/rules.md`](docs/rules.md) · hướng dẫn cho bot: [`p
 ```bash
 python3 demo.py                 # báo cáo OB mẫu -> JSON -> lay_lich_trong -> đề xuất + nháp tin PH
 python3 tests/test_parse_gio.py # test chuẩn hoá giờ thiếu sáng/chiều
+python3 tests/test_parse_ob_ph.py # test bước rút lịch (LLM giả lập, JSON hỏng, luật offline) – không gọi mạng
+python3 -m src.parse_ob_ph "1:1 Thứ 7 : 3-3h30. KNS T4: 14h00-15h00"   # rút lịch 1 đoạn văn bản -> JSON
 ```
+
+Bước rút lịch (`src/parse_ob_ph.py`): có `LLM_API_KEY` (+ tuỳ chọn `LLM_BASE_URL`, `LLM_MODEL`, xem `.env.example`) thì gọi LLM theo `prompts/parse_ob_ph.md`; không có key thì dùng luật offline đơn giản, kết quả ghi `"_source": "offline_rules"` và không chắc thì `need_clarify=true`.
 
 **Chạy với DB/Intercom thật (đọc-only):**
 
@@ -85,11 +89,11 @@ Kiểm tra an toàn: `src/run_readonly.py` từ chối mọi câu lệnh không 
 ```
 README.md · FORM_FINAL.md · .env.example · .gitignore · requirements.txt
 demo.py                      demo offline (dữ liệu tổng hợp)
-src/                         lay_lich_trong.py, parse_gio.py, decide.py, intercom_readonly.py, run_readonly.py, sql/*.sql.tpl
+src/                         parse_ob_ph.py, lay_lich_trong.py, parse_gio.py, decide.py, intercom_readonly.py, run_readonly.py, sql/*.sql.tpl
 prompts/                     parse_ob_ph.md, bot_instructions.md, ph_message_templates.md
 docs/                        rules.md, ket_qua_bo_kiem.md, demo_output.txt, screenshots/
 data/sample/                 TSV tổng hợp cho demo
-tests/                       test_parse_gio.py
+tests/                       test_parse_gio.py, test_parse_ob_ph.py
 ```
 
 ## 3. Code và prompt
@@ -97,6 +101,7 @@ tests/                       test_parse_gio.py
 | Thành phần | File | Vai trò |
 |---|---|---|
 | Prompt rút lịch (parser) | [`prompts/parse_ob_ph.md`](prompts/parse_ob_ph.md) | Báo cáo OB + tin PH → JSON `{student_id, per_part{1-1,KNS}{preferred_days, preferred_time_slots}, need_clarify, clarify_question}`; không đoán, mơ hồ thì hỏi lại |
+| Hàm rút lịch | [`src/parse_ob_ph.py`](src/parse_ob_ph.py) | `parse_ob_ph(text, *, llm=None, student_id=None) -> dict`: nạp system prompt từ `prompts/parse_ob_ph.md`, gọi LLM (API kiểu OpenAI, JSON mode) khi có `LLM_API_KEY`, kiểm schema, chuẩn hoá giờ bằng `parse_gio`; không có key → luật offline (regex thứ/giờ), ghi `_source`, không chắc thì hỏi lại; chạy CLI `python3 -m src.parse_ob_ph "<văn bản>"` |
 | Hướng dẫn bot / rule | [`prompts/bot_instructions.md`](prompts/bot_instructions.md), [`docs/rules.md`](docs/rules.md) | Pipeline, điều kiện vào, rule theo gói, chọn lớp KNS, chọn mentor 1-1 |
 | Mẫu tin PH | [`prompts/ph_message_templates.md`](prompts/ph_message_templates.md) | M01/M02 (1-1), M04 (deal KNS), M06 (hỏi lại), mẫu note ticket |
 | `lay_lich_trong` | [`src/lay_lich_trong.py`](src/lay_lich_trong.py) + [`src/sql/`](src/sql) | Sinh SQL SELECT từ template, đọc kết quả, lọc/xếp hạng khung trống: mentor 1-1 rảnh (loại «chỉ nhận Matching», buổi đầu ≥ 24h, trừ lịch HS) và lớp KNS còn chỗ đúng khối |
@@ -113,7 +118,7 @@ Ví dụ (dữ liệu **tổng hợp**; chạy lại bằng `python3 demo.py`, t
 ```
 1) Báo cáo OB mẫu : Mentor 1-1: thứ 7, 3-3h30. KNS: thứ 3, 20h.
 2) JSON rút lịch  : {"student_id": "HS_DEMO", ..., "per_part": {"1-1": {"preferred_days": ["T7"], "preferred_time_slots": ["15:00-15:30"]},
-                     "KNS": {"preferred_days": ["T3"], "preferred_time_slots": ["20:00-21:00"]}}, "need_clarify": false}
+                     "KNS": {"preferred_days": ["T3"], "preferred_time_slots": ["20:00-21:00"]}}, "need_clarify": false, "_source": "offline_rules"}
 3) lay_lich_trong 1-1 : ok - mentor_khac_ranh_dung_khung - [('T7', '15:00', 3 mentor)]
    lay_lich_trong KNS : no_match - khối 4-6 - khung khác còn chỗ: T2 20:00 (8/10), T5 20:00 (9/10), T7 20:00 (7/10), CN 09:00 (6/10)
 4) Đề xuất: 1-1 → XẾP LUÔN T7 15:00 · KNS → DEAL PH: gửi toàn bộ lớp cùng khối còn chỗ (mẫu M04)
@@ -121,7 +126,7 @@ Ví dụ (dữ liệu **tổng hợp**; chạy lại bằng `python3 demo.py`, t
 5) Nháp note ticket: Đã nhắn PH: "<tin trên>" - chờ phản hồi | Đã xếp lớp <mã lớp 1-1 do máy tạo> - lịch thứ 7, 15:00–15:30
 ```
 
-Ghi chú trung thực: trong `demo.py`, bước 2 (JSON) được gán sẵn kết quả mong đợi (chuẩn hoá giờ bằng `parse_gio` thật); ở quy trình thật bước này do LLM thực hiện theo `prompts/parse_ob_ph.md`.
+Bước 2 của `demo.py` gọi hàm thật `parse_ob_ph`: không có `LLM_API_KEY` thì chạy luật offline (`"_source": "offline_rules"`), có key thì gọi LLM theo `prompts/parse_ob_ph.md`.
 
 **Ảnh chụp màn hình:** 5 ảnh dưới đây (dữ liệu tổng hợp hoặc đã che; danh sách + cách che ở [`docs/screenshots/README.md`](docs/screenshots/README.md)). Video: chưa có.
 
