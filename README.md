@@ -123,12 +123,17 @@ Ví dụ (dữ liệu **tổng hợp**; chạy lại bằng `python3 demo.py`, t
 
 Ghi chú trung thực: trong `demo.py`, bước 2 (JSON) được gán sẵn kết quả mong đợi (chuẩn hoá giờ bằng `parse_gio` thật); ở quy trình thật bước này do LLM thực hiện theo `prompts/parse_ob_ph.md`.
 
-**Ảnh chụp màn hình / video:** chưa có — danh sách cần chụp (và cách che dữ liệu) ở [`docs/screenshots/README.md`](docs/screenshots/README.md).
-<!-- TODO: chèn ảnh sau khi chụp:
+**Ảnh chụp màn hình:** 5 ảnh dưới đây (dữ liệu tổng hợp hoặc đã che; danh sách + cách che ở [`docs/screenshots/README.md`](docs/screenshots/README.md)). Video: chưa có.
+
+![Ticket «Xếp lớp tự động» trên Intercom (đã che)](docs/screenshots/01_ticket_intercom.png)
+
 ![Prompt và JSON](docs/screenshots/02_prompt_va_json.png)
+
 ![Demo terminal](docs/screenshots/03_demo_terminal.png)
+
 ![Nháp tin + note](docs/screenshots/04_nhap_tin_note.png)
--->
+
+![Kết quả bộ kiểm](docs/screenshots/05_ket_qua_bo_kiem.png)
 
 ## 5. Kết quả bộ kiểm
 
