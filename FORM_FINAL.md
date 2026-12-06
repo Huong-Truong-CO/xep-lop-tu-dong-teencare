@@ -1,6 +1,6 @@
 # Nội dung điền form nộp Final (bản nháp — CO xem lại rồi tự điền/nộp)
 
-> Link repo GitHub: **TODO** (chưa tạo repo — chờ CO đồng ý rồi mới tạo/push).
+> Link repo GitHub: https://github.com/Huong-Truong-CO/xep-lop-tu-dong-teencare
 
 ## 1) Kết quả bộ kiểm (ngắn)
 
