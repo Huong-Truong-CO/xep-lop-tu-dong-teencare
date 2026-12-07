@@ -13,7 +13,7 @@ Mục tiêu: xử lý ticket Intercom loại «Xếp lớp tự động» (1 tic
 2. Phân loại: **(a)** xếp mới bị ra ticket; **(b)** đổi lịch lớp đang học / quay lại sau bảo lưu.
 3. Rút lịch rảnh có cấu trúc từ báo cáo OB + tin PH → JSON (`prompts/parse_ob_ph.md`).
 4. Gọi `lay_lich_trong(hoc_sinh, preferred_days, preferred_time_slots, loai)` → khung trống hợp lệ (mentor 1-1 rảnh / lớp KNS còn chỗ đúng khối).
-5. **Không khớp** → soạn tin deal gửi PH (`prompts/ph_message_templates.md`) + nháp note `Đã nhắn PH: "<nội dung>" - chờ phản hồi`. PH trả lời → quay lại bước 3.
+5. **Không khớp** → soạn tin deal gửi PH (`prompts/ph_message_templates.md`) + nháp note `Đã nhắn PH: "<nội dung>" - chờ phản hồi`. PH trả lời → quay lại bước 3. Trong lúc deal, PH nhất quyết bảo lưu hoặc muốn hoàn học phí / dừng học / khiếu nại Sale → dừng deal, lên ticket Intercom riêng (xem 2 nhánh cuối mục Rule chính).
 6. **Khớp** → đẩy lịch chốt về máy xếp lớp (ca (b): xem trước → đổi lịch).
 7. Note `Đã xếp lớp <mã lớp> - lịch <thứ, giờ>` và chuyển ticket sang resolved.
 
@@ -25,5 +25,8 @@ Mục tiêu: xử lý ticket Intercom loại «Xếp lớp tự động» (1 tic
 - **Mentor 1-1**: chỉ mentor có nhãn nhóm 1-1; loại mentor «chỉ nhận Matching»; mentor OB rảnh đúng giờ → xếp mentor đó; mentor OB bận → mentor khác rảnh đúng giờ (ít lớp nhất); HS quay lại sau bảo lưu → mentor/lớp cũ.
 - **Không trùng lịch**: tìm 1-1 thì trừ lịch KNS của HS (đang có + vừa đề xuất) và ngược lại.
 - **Giờ thiếu sáng/chiều** → mặc định chiều/tối, không hỏi lại PH.
+- **Kênh nhắn PH**: Pancake, nick **«Xếp Lớp - Vận Hành»**, nhắn vào nhóm Zalo của PH và tag PH trong tin; chỉ nhắn 8h–22h. Mẫu tin và kịch bản: `prompts/ph_message_templates.md`.
 - **Tin gửi PH**: xưng «cô», gọi «ba mẹ», HS là «con»/«bạn»; mở đầu «Cô chào ba mẹ bạn {HS} ạ», không tự giới thiệu; xin lỗi mềm khi không xếp được đúng khung; chỉ nhắn 8h–22h.
-- **PH muốn hoãn ngày bắt đầu học** («cho con học sau ngày X») → không tự hẹn lịch sau X, không tự bảo lưu: hỏi PH xác nhận bảo lưu kèm quy định bảo lưu, mời chọn «bảo lưu» hay «học luôn».
+- **PH muốn hoãn ngày bắt đầu học** («cho con học sau ngày X») → không tự hẹn lịch sau X, không tự bảo lưu: hỏi PH xác nhận bảo lưu kèm quy định bảo lưu (mẫu M10), mời chọn «bảo lưu» hay «học luôn».
+- **PH muốn bảo lưu** → thuyết phục theo kịch bản M10 trước; PH **vẫn nhất quyết bảo lưu** → lên ticket Intercom, ticket type **«Bảo lưu»** (note đủ mã HS, gói, lý do, thời gian bảo lưu, ngày học lại dự kiến) + note ticket «Xếp lớp tự động»; không xếp lớp (rule STT 70).
+- **Đang deal lịch mà PH muốn hoàn học phí / dừng học / khiếu nại Sale** → dừng deal, gửi mẫu **M11** (kèm link điều khoản dịch vụ https://www.teencare.vn/dieukhoan), lên ticket Intercom, ticket type **«Hoàn phí trong giai đoạn chưa xếp lớp»** + note ticket «Xếp lớp tự động»; không tự trả lời thêm về học phí (rule STT 71).

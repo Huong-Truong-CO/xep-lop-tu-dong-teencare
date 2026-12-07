@@ -28,16 +28,26 @@ flowchart TD
     F -->|PH trả lời| C
     Q -->|PH trả lời| C
     E -->|nghi quá hạn học phí, chưa có hồ sơ LMS,<br/>deal chưa thanh toán…| X[Chuyển CO xác nhận<br/>không nhắn PH]
+    F -->|PH nhất quyết bảo lưu<br/>sau kịch bản M10| BL[Lên ticket Intercom<br/>type «Bảo lưu»]
+    F -->|PH muốn hoàn học phí / dừng học /<br/>khiếu nại Sale| HP[Gửi mẫu M11 + link điều khoản<br/>→ ticket Intercom type<br/>«Hoàn phí trong giai đoạn chưa xếp lớp»]
     subgraph NHAP[Giai đoạn hiện tại: CHỈ SOẠN NHÁP — người duyệt mọi bước gửi/xếp/note/resolve]
       F
       Q
       G
       H
       X
+      BL
+      HP
     end
 ```
 
 Chi tiết rule: [`docs/rules.md`](docs/rules.md) · hướng dẫn cho bot: [`prompts/bot_instructions.md`](prompts/bot_instructions.md).
+
+**Kênh nhắn PH:** Pancake, nick «Xếp Lớp - Vận Hành», nhắn vào nhóm Zalo của PH và tag PH; chỉ 8h–22h. Kịch bản và mẫu tin: [`prompts/ph_message_templates.md`](prompts/ph_message_templates.md).
+
+**Hai nhánh lên ticket riêng khi đang deal lịch** (rule STT 70–71):
+- PH muốn bảo lưu → thuyết phục theo kịch bản M10; PH vẫn nhất quyết bảo lưu → lên ticket Intercom, ticket type **«Bảo lưu»**.
+- PH muốn hoàn học phí, dừng học hoặc khiếu nại Sale → gửi mẫu M11 kèm link điều khoản dịch vụ, rồi lên ticket Intercom, ticket type **«Hoàn phí trong giai đoạn chưa xếp lớp»**.
 
 ## 2. Hướng dẫn sử dụng
 
@@ -103,7 +113,7 @@ tests/                       test_parse_gio.py, test_parse_ob_ph.py
 | Prompt rút lịch (parser) | [`prompts/parse_ob_ph.md`](prompts/parse_ob_ph.md) | Báo cáo OB + tin PH → JSON `{student_id, per_part{1-1,KNS}{preferred_days, preferred_time_slots}, need_clarify, clarify_question}`; không đoán, mơ hồ thì hỏi lại |
 | Hàm rút lịch | [`src/parse_ob_ph.py`](src/parse_ob_ph.py) | `parse_ob_ph(text, *, llm=None, student_id=None) -> dict`: nạp system prompt từ `prompts/parse_ob_ph.md`, gọi LLM (API kiểu OpenAI, JSON mode) khi có `LLM_API_KEY`, kiểm schema, chuẩn hoá giờ bằng `parse_gio`; không có key → luật offline (regex thứ/giờ), ghi `_source`, không chắc thì hỏi lại; chạy CLI `python3 -m src.parse_ob_ph "<văn bản>"` |
 | Hướng dẫn bot / rule | [`prompts/bot_instructions.md`](prompts/bot_instructions.md), [`docs/rules.md`](docs/rules.md) | Pipeline, điều kiện vào, rule theo gói, chọn lớp KNS, chọn mentor 1-1 |
-| Mẫu tin PH | [`prompts/ph_message_templates.md`](prompts/ph_message_templates.md) | M01/M02 (1-1), M04 (deal KNS), M06 (hỏi lại), mẫu note ticket |
+| Mẫu tin PH | [`prompts/ph_message_templates.md`](prompts/ph_message_templates.md) | Kênh gửi (Pancake, nick «Xếp Lớp - Vận Hành», nhóm Zalo PH, tag PH); M01/M02 (1-1), M04 (deal KNS), M06 (hỏi lại), M10 (kịch bản bảo lưu), M11 (hoàn phí / dừng học / khiếu nại Sale), mẫu note ticket |
 | `lay_lich_trong` | [`src/lay_lich_trong.py`](src/lay_lich_trong.py) + [`src/sql/`](src/sql) | Sinh SQL SELECT từ template, đọc kết quả, lọc/xếp hạng khung trống: mentor 1-1 rảnh (loại «chỉ nhận Matching», buổi đầu ≥ 24h, trừ lịch HS) và lớp KNS còn chỗ đúng khối |
 | Chuẩn hoá giờ | [`src/parse_gio.py`](src/parse_gio.py) | «3-3h30» → 15:00–15:30 (mặc định chiều/tối khi thiếu sáng/chiều) |
 | Bộ quyết định nháp | [`src/decide.py`](src/decide.py) | Từ kết quả `lay_lich_trong` → xếp luôn / deal / hỏi lại / chuyển CO, nháp tin + note, tự chấm (có vài nhánh đặc thù theo ca của bộ kiểm) |
