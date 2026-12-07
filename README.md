@@ -29,7 +29,7 @@ flowchart TD
     Q -->|PH trả lời| C
     E -->|nghi quá hạn học phí, chưa có hồ sơ LMS,<br/>deal chưa thanh toán…| X[Chuyển CO xác nhận<br/>không nhắn PH]
     F -->|PH nhất quyết bảo lưu<br/>sau kịch bản M10| BL[Lên ticket Intercom<br/>type «Bảo lưu»]
-    F -->|PH muốn hoàn học phí / dừng học /<br/>khiếu nại Sale| HP[Gửi mẫu M11 + link điều khoản<br/>→ ticket Intercom type<br/>«Hoàn phí trong giai đoạn chưa xếp lớp»]
+    F -->|PH muốn hoàn học phí / dừng học /<br/>khiếu nại Sale| HP[Gửi mẫu M11 + link điều khoản<br/>→ note ticket hiện tại, đổi type thành<br/>«Hoàn phí trong giai đoạn chưa xếp lớp»<br/>Assignee UPSALES, Team inbox SALES]
     subgraph NHAP[Giai đoạn hiện tại: CHỈ SOẠN NHÁP — người duyệt mọi bước gửi/xếp/note/resolve]
       F
       Q
@@ -45,9 +45,9 @@ Chi tiết rule: [`docs/rules.md`](docs/rules.md) · hướng dẫn cho bot: [`p
 
 **Kênh nhắn PH:** Pancake, nick «Xếp Lớp - Vận Hành», nhắn vào nhóm Zalo của PH và tag PH; chỉ 8h–22h. Kịch bản và mẫu tin: [`prompts/ph_message_templates.md`](prompts/ph_message_templates.md).
 
-**Hai nhánh lên ticket riêng khi đang deal lịch** (rule STT 70–71):
+**Hai nhánh ngoài deal lịch** (rule STT 70–71):
 - PH muốn bảo lưu → thuyết phục theo kịch bản M10; PH vẫn nhất quyết bảo lưu → lên ticket Intercom, ticket type **«Bảo lưu»**.
-- PH muốn hoàn học phí, dừng học hoặc khiếu nại Sale → gửi mẫu M11 kèm link điều khoản dịch vụ, rồi lên ticket Intercom, ticket type **«Hoàn phí trong giai đoạn chưa xếp lớp»**.
+- PH muốn hoàn học phí, dừng học hoặc khiếu nại Sale → gửi mẫu M11 kèm link điều khoản dịch vụ, rồi note thông tin vào **chính ticket «Xếp lớp tự động» hiện tại** → đổi ticket type của ticket đó thành **«Hoàn phí trong giai đoạn chưa xếp lớp»** → đổi Assignee thành **UPSALES** → đổi Team inbox thành **SALES** (không mở ticket mới, không resolve ticket).
 
 ## 2. Hướng dẫn sử dụng
 

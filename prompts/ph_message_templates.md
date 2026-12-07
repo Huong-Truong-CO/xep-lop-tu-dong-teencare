@@ -69,7 +69,7 @@ Dạ em xin phép ghi nhận thông tin từ phía gia đình và báo lại nh�
 https://www.teencare.vn/dieukhoan
 ```
 - Nguyên văn CO đưa; dòng cuối là link điều khoản dịch vụ (chỗ CO ghi «gắn link điều khoản dịch vụ»).
-- Sau khi gửi → lên ticket Intercom, ticket type **«Hoàn phí trong giai đoạn chưa xếp lớp»**, dừng deal lịch, không tự trả lời thêm về học phí / quyền lợi (rule STT 71).
+- Sau khi gửi → dừng deal lịch, note thông tin vào **chính ticket «Xếp lớp tự động» hiện tại** → đổi ticket type của ticket đó thành **«Hoàn phí trong giai đoạn chưa xếp lớp»** → đổi Assignee thành **UPSALES** → đổi Team inbox thành **SALES** (không mở ticket mới, không resolve ticket); không tự trả lời thêm về học phí / quyền lợi (rule STT 71).
 
 ## Mẫu note ticket (audit log, thay CRM)
 - `Đã nhắn PH: "<nội dung tin>" - chờ phản hồi`
@@ -77,4 +77,4 @@ https://www.teencare.vn/dieukhoan
 - `Đã xếp lớp <mã lớp> - lịch <thứ, giờ> (buổi đầu dd/mm)` → chuyển ticket sang resolved
 - `Chuyển CO: <lý do: nghi quá hạn học phí / chưa có hồ sơ LMS / deal chưa thanh toán ...> - chưa nhắn PH`
 - `Đã lên ticket Bảo lưu - lý do: <lý do> - thời gian bảo lưu PH muốn: <...>` (rule STT 70)
-- `Đã nhắn PH: "<M11>" - đã lên ticket Hoàn phí trong giai đoạn chưa xếp lớp - yêu cầu PH: <hoàn phí / dừng học / khiếu nại Sale>` (rule STT 71)
+- `Đã nhắn PH: "<M11>" - yêu cầu PH: <hoàn phí / dừng học / khiếu nại Sale> - <tóm tắt nội dung PH nhắn> - chuyển ticket: type «Hoàn phí trong giai đoạn chưa xếp lớp», Assignee UPSALES, Team inbox SALES` → không resolve (rule STT 71)
