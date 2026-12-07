@@ -88,4 +88,5 @@ https://www.teencare.vn/dieukhoan
 - Mô tả ticket mới (cả 2 nhánh): `Mã HS: <mã HS>` + `Chi tiết: <vấn đề>` (bảo lưu: lý do, thời gian bảo lưu PH muốn, ngày học lại dự kiến; hoàn phí: yêu cầu, tóm tắt nội dung PH nhắn, tin M11 đã gửi)
 - `PH nhất quyết bảo lưu - chi tiết: <...> - đã lên ticket mới type «Bảo lưu»: <id/link ticket mới> - không xếp lớp - resolve ticket này (rule STT 70)` → resolve ticket xếp lớp
 - `Đã nhắn PH mẫu M11 (kèm link điều khoản) - PH muốn hoàn phí / dừng học / khiếu nại (Sale, mentor) - chi tiết: <...> - đã lên ticket mới type «Hoàn phí trong giai đoạn chưa xếp lớp»: <id/link ticket mới> - không xếp lớp - resolve ticket này (rule STT 71)` → resolve ticket xếp lớp
-- `Trước giai đoạn deal lịch - thông tin <bảo lưu / hoàn phí / khiếu nại>: <chi tiết> - chưa nhắn PH, chưa lên ticket mới - hẹn 24h sau check lại` → không resolve, không nhắn PH (rule STT 73)
+- `Trước giai đoạn deal lịch - thông tin <hoàn phí / dừng học / khiếu nại>: <chi tiết> - chưa nhắn PH, chưa lên ticket mới - hẹn 24h sau check lại` → không resolve, không nhắn PH (rule STT 73; bảo lưu không dùng mẫu này – STT 70)
+- `PH hỏi học phí / gói: <tóm tắt câu hỏi> - không trả lời, để Sale trả lời` (rule STT 43)

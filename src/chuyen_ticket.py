@@ -3,12 +3,14 @@
 Hàm chỉ DỰNG KẾ HOẠCH (dict) – không gọi Intercom, không tạo ticket, không gửi tin.
 Người/bot vận hành làm theo kế hoạch, rồi điền id/link ticket mới vào note ticket «Xếp lớp tự động».
 
-Các nhánh (TRONG lúc deal lịch với PH):
-- "bao_luu"   : PH vẫn nhất quyết bảo lưu sau kịch bản M10 (STT 70).
-- "hoan_phi"  : PH muốn hoàn học phí / dừng học (gửi M11 trước, STT 71).
+Các nhánh:
+- "bao_luu"   : PH vẫn nhất quyết bảo lưu sau kịch bản M10 (STT 70) – 1 rule chung cho cả trước và trong deal lịch
+                (tin M10 đã xác nhận với PH; CO chốt 07/12 16:39).
+- "hoan_phi"  : trong lúc deal lịch, PH muốn hoàn học phí / dừng học (gửi M11 trước, STT 71).
 - "khieu_nai" : PH khiếu nại (Sale, mentor, dịch vụ) – xử lý như hoan_phi (gửi M11 trước, STT 71; CO chốt 07/12 16:31).
 
-Phát sinh TRƯỚC giai đoạn nhắn deal lịch (vd thông tin từ báo cáo OB / ticket, chưa nhắn PH) – giai_doan="truoc_deal" (STT 73):
+Khiếu nại / hoàn phí / dừng học phát sinh TRƯỚC giai đoạn nhắn deal lịch (vd thông tin từ báo cáo OB / ticket, chưa nhắn PH)
+– giai_doan="truoc_deal" (STT 73, chỉ cho "hoan_phi" / "khieu_nai"; "bao_luu" không có nhánh này):
 KHÔNG nhắn gì cho PH, KHÔNG lên ticket mới, chỉ note vào ticket «Xếp lớp tự động», hẹn 24h sau check lại (không resolve).
 
 Cả hai: (1) lên ticket Intercom MỚI, contact tìm/gắn bằng SĐT HS, mô tả = mã HS + chi tiết vấn đề,
@@ -47,6 +49,9 @@ def ke_hoach_chuyen_ticket(nhanh, *, ma_hs, chi_tiet, sdt_hs=None, giai_doan='de
         raise ValueError(f'nhánh không hợp lệ: {nhanh!r} (chỉ "bao_luu", "hoan_phi" hoặc "khieu_nai")')
     if giai_doan not in GIAI_DOAN:
         raise ValueError(f'giai_doan không hợp lệ: {giai_doan!r} (chỉ "deal" hoặc "truoc_deal")')
+    if giai_doan == 'truoc_deal' and nhanh == 'bao_luu':
+        raise ValueError('bảo lưu dùng 1 rule chung STT 70 (thuyết phục M10 → vẫn nhất quyết → ticket mới «Bảo lưu»), '
+                         'không có nhánh trước deal (STT 73 chỉ cho khiếu nại / hoàn phí / dừng học)')
     if not str(ma_hs or '').strip() or not str(chi_tiet or '').strip():
         raise ValueError('cần mã HS và chi tiết vấn đề cho phần mô tả ticket mới')
     cfg = NHANH[nhanh]
@@ -92,7 +97,9 @@ def note_ticket_xep_lop(nhanh, *, chi_tiet, ticket_moi):
 
 
 def note_truoc_deal(nhanh, *, chi_tiet):
-    """Note ticket «Xếp lớp tự động» khi bảo lưu / hoàn phí / khiếu nại phát sinh TRƯỚC giai đoạn nhắn deal lịch (STT 73)."""
-    loai = {'bao_luu': 'bảo lưu', 'hoan_phi': 'hoàn phí / dừng học', 'khieu_nai': 'khiếu nại'}[nhanh]
+    """Note ticket «Xếp lớp tự động» khi khiếu nại / hoàn phí / dừng học phát sinh TRƯỚC giai đoạn nhắn deal lịch (STT 73)."""
+    if nhanh == 'bao_luu':
+        raise ValueError('bảo lưu không dùng note trước deal (rule chung STT 70)')
+    loai = {'hoan_phi': 'hoàn phí / dừng học', 'khieu_nai': 'khiếu nại'}[nhanh]
     return (f'Trước giai đoạn deal lịch - thông tin {loai}: {chi_tiet.strip()} - chưa nhắn PH, chưa lên ticket mới '
             f'- hẹn {RECHECK_GIO}h sau check lại (rule STT 73)')

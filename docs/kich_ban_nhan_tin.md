@@ -4,7 +4,7 @@ Nguồn: Google Sheet nội bộ «AI deal lịch PH – Rule & Tin nhắn mẫu
 
 Kênh gửi: Pancake, nick «Xếp Lớp - Vận Hành», nhắn vào nhóm Zalo của PH và tag PH; chỉ 8h–22h. Bản rút gọn dùng trong bộ kiểm và các mẫu CO bổ sung sau (M11): [`prompts/ph_message_templates.md`](../prompts/ph_message_templates.md).
 
-> 5 mẫu P13, Q12, Q23, Q25, Q27 đã được cập nhật ngay trong sheet ngày 07/12/2026 theo rule mới [`docs/rules.md`](rules.md) STT 70 (bảo lưu) và STT 71 (hoàn học phí / dừng học / khiếu nại Sale), bản sửa 16:07: lên ticket mới bằng SĐT HS, note + resolve ticket «Xếp lớp tự động»; bản sửa 16:31: áp dụng khi phát sinh trong lúc deal lịch (gồm khiếu nại mentor), trước giai đoạn nhắn deal lịch thì không nhắn PH, note ticket, 24h sau check lại (STT 73).
+> Các mẫu P13, Q12, Q23, Q24, Q25, Q27 đã được cập nhật ngay trong sheet ngày 07/12/2026 theo rule mới [`docs/rules.md`](rules.md) STT 70 (bảo lưu) và STT 71 (hoàn học phí / dừng học / khiếu nại Sale), bản sửa 16:07: lên ticket mới bằng SĐT HS, note + resolve ticket «Xếp lớp tự động»; bản sửa 16:39: bảo lưu là 1 rule chung (STT 70) cho cả trước và trong deal lịch; khiếu nại / hoàn phí / dừng học (gồm khiếu nại mentor) trong deal theo STT 71, trước giai đoạn nhắn deal lịch thì không nhắn PH, note ticket, 24h sau check lại (STT 73); PH hỏi học phí → không trả lời, Sale trả lời (Q24).
 
 **Số mẫu:** 32 tin nhắn mẫu + 37 câu hỏi PH & trả lời sẵn.
 
@@ -417,11 +417,10 @@ Dạ em xin phép ghi nhận thông tin từ phía gia đình và báo lại nh�
 https://www.teencare.vn/dieukhoan
 ```
 
-**Ý chính bắt buộc:** Trong lúc deal lịch với PH:
-Bảo lưu: thuyết phục theo kịch bản M10; PH vẫn nhất quyết bảo lưu → lên ticket Intercom MỚI bằng SĐT HS (mô tả: mã HS + chi tiết vấn đề), ticket type «Bảo lưu» – không chọn Assignee / Team inbox (Intercom tự chuyển theo type) → ticket «Xếp lớp tự động» hiện tại: note lại thông tin, gồm việc đã lên ticket mới (kèm id/link), rồi resolve; không đổi type ticket xếp lớp; không xếp lớp.
-Hoàn học phí / dừng học / khiếu nại (Sale, mentor): gửi tin ghi nhận + link điều khoản → lên ticket Intercom MỚI bằng SĐT HS (mô tả: mã HS + chi tiết vấn đề), ticket type «Hoàn phí trong giai đoạn chưa xếp lớp» – không chọn Assignee / Team inbox (Intercom tự chuyển theo type) → ticket «Xếp lớp tự động» hiện tại: note lại thông tin, gồm việc đã lên ticket mới (kèm id/link), rồi resolve; không đổi type ticket xếp lớp; dừng deal lịch.
-Phát sinh TRƯỚC giai đoạn nhắn deal lịch (vd từ báo cáo OB / ticket, chưa nhắn PH) → không nhắn gì cho PH, chỉ note vào ticket «Xếp lớp tự động», hẹn 24h sau check lại (không resolve, không lên ticket mới) – STT 73.
-(Rule STT 70, 71, 73 – chị chốt 07/12, sửa 16:31)
+**Ý chính bắt buộc:** Bảo lưu (1 rule chung, trước hay trong deal lịch đều vậy – STT 70): gửi kịch bản M10 xác nhận + thuyết phục; PH vẫn nhất quyết bảo lưu → lên ticket Intercom MỚI bằng SĐT HS (mô tả: mã HS + chi tiết vấn đề), ticket type «Bảo lưu» – không chọn Assignee / Team inbox (Intercom tự chuyển theo type) → ticket «Xếp lớp tự động» hiện tại: note lại thông tin, gồm việc đã lên ticket mới (kèm id/link), rồi resolve; không đổi type ticket xếp lớp; không xếp lớp.
+Hoàn học phí / dừng học / khiếu nại (Sale, mentor) TRONG lúc deal lịch (STT 71): gửi tin ghi nhận + link điều khoản → lên ticket Intercom MỚI bằng SĐT HS (mô tả: mã HS + chi tiết vấn đề), ticket type «Hoàn phí trong giai đoạn chưa xếp lớp» – không chọn Assignee / Team inbox (Intercom tự chuyển theo type) → ticket «Xếp lớp tự động» hiện tại: note lại thông tin, gồm việc đã lên ticket mới (kèm id/link), rồi resolve; không đổi type ticket xếp lớp; dừng deal lịch.
+Hoàn học phí / dừng học / khiếu nại phát sinh TRƯỚC giai đoạn nhắn deal lịch (vd từ báo cáo OB / ticket, chưa nhắn PH) → không nhắn gì cho PH, chỉ note vào ticket «Xếp lớp tự động», hẹn 24h sau check lại (không resolve, không lên ticket mới) – STT 73.
+(Rule STT 70, 71, 73 – chị chốt 07/12, sửa 16:39)
 
 **Biến cần điền:** (không có)
 
@@ -935,10 +934,11 @@ Trong buổi học đầu mentor sẽ làm quen và tìm hiểu kỹ về con, b
 **Áp dụng cho:** 1-1
 
 ```
-(Không trả lời nội dung khiếu nại.) Nếu cần phản hồi: «Dạ cô rất xin lỗi ba mẹ, cô đã ghi nhận ý kiến và chuyển bộ phận chăm sóc liên hệ ba mẹ ngay ạ.»
+Dạ em xin phép ghi nhận thông tin từ phía gia đình và báo lại nhà trường để, sau đó sẽ phản hồi lại gia đình trong thời gian sớm nhất. Em xin phép gửi gia đình mình file điều khoản dịch vụ, để cập nhật thông tin quyền lợi trước ạ
+https://www.teencare.vn/dieukhoan
 ```
 
-**Bước tiếp theo của công cụ:** Trong lúc deal lịch: khiếu nại mentor → xử lý như nhánh khiếu nại (STT 71, theo P13): gửi tin ghi nhận + link điều khoản, lên ticket Intercom MỚI bằng SĐT HS (mô tả: mã HS + chi tiết vấn đề), ticket type «Hoàn phí trong giai đoạn chưa xếp lớp» – không chọn Assignee / Team inbox (Intercom tự chuyển theo type) → ticket «Xếp lớp tự động» hiện tại: note lại thông tin, gồm việc đã lên ticket mới (kèm id/link), rồi resolve; không đổi type ticket xếp lớp. Phát sinh TRƯỚC giai đoạn nhắn deal lịch (vd từ báo cáo OB / ticket, chưa nhắn PH) → không nhắn gì cho PH, chỉ note vào ticket «Xếp lớp tự động», hẹn 24h sau check lại (không resolve, không lên ticket mới) – STT 73. Chỉ dùng P10 khi PH muốn đổi mentor mà KHÔNG khiếu nại. (Rule STT 70, 71, 73 – chị chốt 07/12, sửa 16:31)
+**Bước tiếp theo của công cụ:** Khiếu nại mentor TRONG lúc deal lịch → xử lý như nhánh khiếu nại/hoàn phí (STT 71, theo P13): gửi tin ghi nhận + link điều khoản (cột E), lên ticket Intercom MỚI bằng SĐT HS (mô tả: mã HS + chi tiết vấn đề), ticket type «Hoàn phí trong giai đoạn chưa xếp lớp» – không chọn Assignee / Team inbox (Intercom tự chuyển theo type) → ticket «Xếp lớp tự động» hiện tại: note lại thông tin, gồm việc đã lên ticket mới (kèm id/link), rồi resolve; không đổi type ticket xếp lớp. Trước giai đoạn nhắn deal lịch → không nhắn PH, note ticket, 24h sau check lại (STT 73). Chỉ dùng P10 khi PH muốn đổi mentor mà KHÔNG khiếu nại. (Rule STT 70, 71, 73 – chị chốt 07/12, sửa 16:39)
 
 ### Q24
 
@@ -947,12 +947,10 @@ Trong buổi học đầu mentor sẽ làm quen và tìm hiểu kỹ về con, b
 **Áp dụng cho:** Cả hai
 
 ```
-(Không gửi nội dung học phí/gói.) Nếu cần phản hồi để PH không chờ: «Dạ cô đã nhận câu hỏi của ba mẹ, cô chuyển bộ phận tư vấn hỗ trợ ba mẹ ngay nhé ạ.»
+(Không gửi tin – bot không trả lời câu hỏi học phí / gói / khuyến mãi; Sale trả lời PH.)
 ```
 
-**Bước tiếp theo của công cụ:** Không trả lời nội dung. Note vào ticket «Xếp lớp tự động» hiện có cho CS theo STT 43 (1 HS = 1 ticket, STT 62 – không mở ticket mới).
-
-**Ghi chú chị sửa:** Chờ chị chốt: có gửi câu báo «đã chuyển bộ phận» hay im lặng hoàn toàn (mẫu P12 hiện: không gửi tin).
+**Bước tiếp theo của công cụ:** Không trả lời PH, không gửi câu báo chuyển bộ phận – Sale trả lời (chị chốt 07/12 16:39). Note vào ticket «Xếp lớp tự động» hiện có: PH hỏi học phí/gói – để Sale trả lời (STT 43; 1 HS = 1 ticket, STT 62 – không mở ticket mới).
 
 ### Q25
 
@@ -967,7 +965,7 @@ Dạ em xin phép ghi nhận thông tin từ phía gia đình và báo lại nh�
 https://www.teencare.vn/dieukhoan
 ```
 
-**Bước tiếp theo của công cụ:** Theo P13. Trong lúc deal lịch: Bảo lưu: thuyết phục theo kịch bản M10; PH vẫn nhất quyết bảo lưu → lên ticket Intercom MỚI bằng SĐT HS (mô tả: mã HS + chi tiết vấn đề), ticket type «Bảo lưu» – không chọn Assignee / Team inbox (Intercom tự chuyển theo type) → ticket «Xếp lớp tự động» hiện tại: note lại thông tin, gồm việc đã lên ticket mới (kèm id/link), rồi resolve; không đổi type ticket xếp lớp; không xếp lớp. Hoàn học phí / dừng học / khiếu nại (Sale, mentor): gửi tin ghi nhận + link điều khoản → lên ticket Intercom MỚI bằng SĐT HS (mô tả: mã HS + chi tiết vấn đề), ticket type «Hoàn phí trong giai đoạn chưa xếp lớp» – không chọn Assignee / Team inbox (Intercom tự chuyển theo type) → ticket «Xếp lớp tự động» hiện tại: note lại thông tin, gồm việc đã lên ticket mới (kèm id/link), rồi resolve; không đổi type ticket xếp lớp; dừng deal lịch. Dừng xếp + dừng nhắc (STT 12). Phát sinh TRƯỚC giai đoạn nhắn deal lịch (vd từ báo cáo OB / ticket, chưa nhắn PH) → không nhắn gì cho PH, chỉ note vào ticket «Xếp lớp tự động», hẹn 24h sau check lại (không resolve, không lên ticket mới) – STT 73. (Rule STT 70, 71, 73 – chị chốt 07/12, sửa 16:31)
+**Bước tiếp theo của công cụ:** Theo P13. Bảo lưu (1 rule chung, trước hay trong deal lịch đều vậy – STT 70): gửi kịch bản M10 xác nhận + thuyết phục; PH vẫn nhất quyết bảo lưu → lên ticket Intercom MỚI bằng SĐT HS (mô tả: mã HS + chi tiết vấn đề), ticket type «Bảo lưu» – không chọn Assignee / Team inbox (Intercom tự chuyển theo type) → ticket «Xếp lớp tự động» hiện tại: note lại thông tin, gồm việc đã lên ticket mới (kèm id/link), rồi resolve; không đổi type ticket xếp lớp; không xếp lớp. Hoàn học phí / dừng học / khiếu nại (Sale, mentor) TRONG lúc deal lịch (STT 71): gửi tin ghi nhận + link điều khoản → lên ticket Intercom MỚI bằng SĐT HS (mô tả: mã HS + chi tiết vấn đề), ticket type «Hoàn phí trong giai đoạn chưa xếp lớp» – không chọn Assignee / Team inbox (Intercom tự chuyển theo type) → ticket «Xếp lớp tự động» hiện tại: note lại thông tin, gồm việc đã lên ticket mới (kèm id/link), rồi resolve; không đổi type ticket xếp lớp; dừng deal lịch. Dừng xếp + dừng nhắc (STT 12). Hoàn học phí / dừng học / khiếu nại phát sinh TRƯỚC giai đoạn nhắn deal lịch (vd từ báo cáo OB / ticket, chưa nhắn PH) → không nhắn gì cho PH, chỉ note vào ticket «Xếp lớp tự động», hẹn 24h sau check lại (không resolve, không lên ticket mới) – STT 73. (Rule STT 70, 71, 73 – chị chốt 07/12, sửa 16:39)
 
 ### Q26
 

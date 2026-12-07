@@ -60,18 +60,29 @@ def test_khieu_nai_trong_deal_xu_ly_nhu_hoan_phi():
 
 
 def test_truoc_deal_khong_nhan_chi_note_va_hen_24h():
-    for nhanh in ('bao_luu', 'hoan_phi', 'khieu_nai'):
+    for nhanh in ('hoan_phi', 'khieu_nai'):
         k = C.ke_hoach_chuyen_ticket(nhanh, ma_hs='HS_DEMO', chi_tiet='báo cáo OB ghi PH muốn hoãn', giai_doan='truoc_deal')
         assert k['tin_gui_ph'] is None and k['ticket_moi'] is None
         assert k['ticket_xep_lop'] == {'doi_type': False, 'resolve': False, 'note_mau': k['ticket_xep_lop']['note_mau']}
         assert k['recheck_sau_gio'] == 24 and k['rule'] == 'STT 73'
         assert 'chưa nhắn PH' in k['ticket_xep_lop']['note_mau'] and '24h' in k['ticket_xep_lop']['note_mau']
     try:
-        C.ke_hoach_chuyen_ticket('bao_luu', ma_hs='HS_DEMO', chi_tiet='x', giai_doan='sau_xep')
+        C.ke_hoach_chuyen_ticket('hoan_phi', ma_hs='HS_DEMO', chi_tiet='x', giai_doan='sau_xep')
     except ValueError:
         pass
     else:
         raise AssertionError('phải chặn giai_doan sai')
+
+
+def test_bao_luu_mot_rule_chung_khong_co_nhanh_truoc_deal():
+    try:
+        C.ke_hoach_chuyen_ticket('bao_luu', ma_hs='HS_DEMO', chi_tiet='báo cáo OB ghi PH muốn bảo lưu', giai_doan='truoc_deal')
+    except ValueError as e:
+        assert 'STT 70' in str(e)
+    else:
+        raise AssertionError('bảo lưu không có nhánh trước deal')
+    k = C.ke_hoach_chuyen_ticket('bao_luu', ma_hs='HS_DEMO', sdt_hs=SDT, chi_tiet='PH xác nhận bảo lưu sau M10')
+    assert k['rule'] == 'STT 70' and k['ticket_moi']['ticket_type'] == 'Bảo lưu' and k['ticket_xep_lop']['resolve'] is True
 
 
 if __name__ == '__main__':
