@@ -50,6 +50,30 @@ def test_dau_vao_sai():
         raise AssertionError(f'phải báo lỗi: {n} {kw}')
 
 
+def test_khieu_nai_trong_deal_xu_ly_nhu_hoan_phi():
+    k = C.ke_hoach_chuyen_ticket('khieu_nai', ma_hs='HS_DEMO', sdt_hs=SDT, chi_tiet='PH khiếu nại mentor vào trễ')
+    assert k['giai_doan'] == 'deal' and k['rule'] == 'STT 71'
+    assert k['tin_gui_ph'] == C.M11
+    assert k['ticket_moi']['ticket_type'] == 'Hoàn phí trong giai đoạn chưa xếp lớp'
+    assert k['ticket_xep_lop']['resolve'] is True and k['recheck_sau_gio'] is None
+    assert 'PH khiếu nại' in k['ticket_xep_lop']['note_mau']
+
+
+def test_truoc_deal_khong_nhan_chi_note_va_hen_24h():
+    for nhanh in ('bao_luu', 'hoan_phi', 'khieu_nai'):
+        k = C.ke_hoach_chuyen_ticket(nhanh, ma_hs='HS_DEMO', chi_tiet='báo cáo OB ghi PH muốn hoãn', giai_doan='truoc_deal')
+        assert k['tin_gui_ph'] is None and k['ticket_moi'] is None
+        assert k['ticket_xep_lop'] == {'doi_type': False, 'resolve': False, 'note_mau': k['ticket_xep_lop']['note_mau']}
+        assert k['recheck_sau_gio'] == 24 and k['rule'] == 'STT 73'
+        assert 'chưa nhắn PH' in k['ticket_xep_lop']['note_mau'] and '24h' in k['ticket_xep_lop']['note_mau']
+    try:
+        C.ke_hoach_chuyen_ticket('bao_luu', ma_hs='HS_DEMO', chi_tiet='x', giai_doan='sau_xep')
+    except ValueError:
+        pass
+    else:
+        raise AssertionError('phải chặn giai_doan sai')
+
+
 if __name__ == '__main__':
     for name, fn in list(globals().items()):
         if name.startswith('test_'):

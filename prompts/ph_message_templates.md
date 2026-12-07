@@ -64,7 +64,7 @@ Chi tiết {ba mẹ/mẹ} xem tại: https://www.teencare.vn/dieukhoan
 - PH **vẫn nhất quyết bảo lưu** → lên **ticket Intercom MỚI** (tìm/gắn contact bằng **SĐT HS**; mô tả: **mã HS + chi tiết vấn đề**), ticket type **«Bảo lưu»** (**không chọn Assignee / Team inbox** – Intercom tự chuyển theo ticket type) → ticket «Xếp lớp tự động» hiện tại: **note lại thông tin, gồm việc đã lên ticket mới (kèm id/link ticket mới), rồi RESOLVE** – không đổi type ticket xếp lớp; không xếp lớp (rule STT 70).
 - Toàn bộ kịch bản trong sheet (32 mẫu tin + 37 câu hỏi PH & trả lời sẵn): [`docs/kich_ban_nhan_tin.md`](../docs/kich_ban_nhan_tin.md).
 
-## M11 – Đang deal lịch, PH muốn hoàn học phí / dừng học / khiếu nại Sale (CO bổ sung 07/12)
+## M11 – Đang deal lịch, PH muốn hoàn học phí / dừng học / khiếu nại (Sale, mentor, dịch vụ) (CO bổ sung 07/12, mở rộng khiếu nại mentor 16:31)
 ```
 Dạ em xin phép ghi nhận thông tin từ phía gia đình và báo lại nhà trường để, sau đó sẽ phản hồi lại gia đình trong thời gian sớm nhất. Em xin phép gửi gia đình mình file điều khoản dịch vụ, để cập nhật thông tin quyền lợi trước ạ
 https://www.teencare.vn/dieukhoan
@@ -87,4 +87,5 @@ https://www.teencare.vn/dieukhoan
 - `Chuyển CO: <lý do: nghi quá hạn học phí / chưa có hồ sơ LMS / deal chưa thanh toán ...> - chưa nhắn PH`
 - Mô tả ticket mới (cả 2 nhánh): `Mã HS: <mã HS>` + `Chi tiết: <vấn đề>` (bảo lưu: lý do, thời gian bảo lưu PH muốn, ngày học lại dự kiến; hoàn phí: yêu cầu, tóm tắt nội dung PH nhắn, tin M11 đã gửi)
 - `PH nhất quyết bảo lưu - chi tiết: <...> - đã lên ticket mới type «Bảo lưu»: <id/link ticket mới> - không xếp lớp - resolve ticket này (rule STT 70)` → resolve ticket xếp lớp
-- `Đã nhắn PH mẫu M11 (kèm link điều khoản) - PH muốn hoàn phí / dừng học / khiếu nại Sale - chi tiết: <...> - đã lên ticket mới type «Hoàn phí trong giai đoạn chưa xếp lớp»: <id/link ticket mới> - không xếp lớp - resolve ticket này (rule STT 71)` → resolve ticket xếp lớp
+- `Đã nhắn PH mẫu M11 (kèm link điều khoản) - PH muốn hoàn phí / dừng học / khiếu nại (Sale, mentor) - chi tiết: <...> - đã lên ticket mới type «Hoàn phí trong giai đoạn chưa xếp lớp»: <id/link ticket mới> - không xếp lớp - resolve ticket này (rule STT 71)` → resolve ticket xếp lớp
+- `Trước giai đoạn deal lịch - thông tin <bảo lưu / hoàn phí / khiếu nại>: <chi tiết> - chưa nhắn PH, chưa lên ticket mới - hẹn 24h sau check lại` → không resolve, không nhắn PH (rule STT 73)
