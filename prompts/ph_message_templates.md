@@ -61,7 +61,7 @@ Chi tiết {ba mẹ/mẹ} xem tại: https://www.teencare.vn/dieukhoan
 ```
 - Biến: {nick PH} (tag Zalo), {HS}, {ba mẹ/mẹ} (nhóm chỉ có nick mẹ → thân tin gọi «mẹ»), {ngay_muon_hoc}, {ly_do} (vd «con thi khảo sát xong»)
 - PH chọn **học luôn** → hỏi lịch như bình thường (M06 / `lay_lich_trong`).
-- PH **vẫn nhất quyết bảo lưu** → lên ticket Intercom, ticket type **«Bảo lưu»**, không xếp lớp (rule STT 70).
+- PH **vẫn nhất quyết bảo lưu** → note thông tin vào **chính ticket «Xếp lớp tự động» hiện tại** → đổi ticket type thành **«Bảo lưu»** → Assignee: **CS (chăm sóc khách hàng) phụ trách HS, tra trong DB: bảng phân công CS `support.cs_assignment` của PH → seat CS → người đang giữ seat (không suy từ page Zalo)** → Team inbox: **CHĂM SÓC KHÁCH HÀNG**; không xếp lớp, không mở ticket mới (rule STT 70).
 - Toàn bộ kịch bản trong sheet (32 mẫu tin + 37 câu hỏi PH & trả lời sẵn): [`docs/kich_ban_nhan_tin.md`](../docs/kich_ban_nhan_tin.md).
 
 ## M11 – Đang deal lịch, PH muốn hoàn học phí / dừng học / khiếu nại Sale (CO bổ sung 07/12)
@@ -77,5 +77,5 @@ https://www.teencare.vn/dieukhoan
 - `PH chọn <lịch>`
 - `Đã xếp lớp <mã lớp> - lịch <thứ, giờ> (buổi đầu dd/mm)` → chuyển ticket sang resolved
 - `Chuyển CO: <lý do: nghi quá hạn học phí / chưa có hồ sơ LMS / deal chưa thanh toán ...> - chưa nhắn PH`
-- `Đã lên ticket Bảo lưu - lý do: <lý do> - thời gian bảo lưu PH muốn: <...>` (rule STT 70)
+- `PH nhất quyết bảo lưu - lý do: <lý do> - thời gian bảo lưu PH muốn: <...> - ngày học lại dự kiến: <...> - chuyển ticket: type «Bảo lưu», Assignee <CS phụ trách HS>, Team inbox CHĂM SÓC KHÁCH HÀNG` → không resolve (rule STT 70)
 - `Đã nhắn PH: "<M11>" - yêu cầu PH: <hoàn phí / dừng học / khiếu nại Sale> - <tóm tắt nội dung PH nhắn> - chuyển ticket: type «Hoàn phí trong giai đoạn chưa xếp lớp», Assignee UPSALES, Team inbox SALES` → không resolve (rule STT 71)

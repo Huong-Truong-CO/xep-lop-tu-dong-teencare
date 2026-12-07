@@ -28,7 +28,7 @@ flowchart TD
     F -->|PH trả lời| C
     Q -->|PH trả lời| C
     E -->|nghi quá hạn học phí, chưa có hồ sơ LMS,<br/>deal chưa thanh toán…| X[Chuyển CO xác nhận<br/>không nhắn PH]
-    F -->|PH nhất quyết bảo lưu<br/>sau kịch bản M10| BL[Lên ticket Intercom<br/>type «Bảo lưu»]
+    F -->|PH nhất quyết bảo lưu<br/>sau kịch bản M10| BL[Note ticket hiện tại, đổi type thành «Bảo lưu»<br/>Assignee CS phụ trách HS<br/>Team inbox CHĂM SÓC KHÁCH HÀNG]
     F -->|PH muốn hoàn học phí / dừng học /<br/>khiếu nại Sale| HP[Gửi mẫu M11 + link điều khoản<br/>→ note ticket hiện tại, đổi type thành<br/>«Hoàn phí trong giai đoạn chưa xếp lớp»<br/>Assignee UPSALES, Team inbox SALES]
     subgraph NHAP[Giai đoạn hiện tại: CHỈ SOẠN NHÁP — người duyệt mọi bước gửi/xếp/note/resolve]
       F
@@ -46,7 +46,7 @@ Chi tiết rule: [`docs/rules.md`](docs/rules.md) · hướng dẫn cho bot: [`p
 **Kênh nhắn PH:** Pancake, nick «Xếp Lớp - Vận Hành», nhắn vào nhóm Zalo của PH và tag PH; chỉ 8h–22h. Kịch bản và mẫu tin: [`prompts/ph_message_templates.md`](prompts/ph_message_templates.md); **toàn bộ kịch bản** (32 mẫu tin + 37 câu hỏi PH & trả lời sẵn, nguyên văn sheet nội bộ, đã ẩn thông tin): [`docs/kich_ban_nhan_tin.md`](docs/kich_ban_nhan_tin.md).
 
 **Hai nhánh ngoài deal lịch** (rule STT 70–71):
-- PH muốn bảo lưu → thuyết phục theo kịch bản M10; PH vẫn nhất quyết bảo lưu → lên ticket Intercom, ticket type **«Bảo lưu»**.
+- PH muốn bảo lưu → thuyết phục theo kịch bản M10; PH vẫn nhất quyết bảo lưu → note thông tin vào **chính ticket «Xếp lớp tự động» hiện tại** → đổi ticket type thành **«Bảo lưu»** → Assignee: **CS (chăm sóc khách hàng) phụ trách HS, tra trong DB: bảng phân công CS `support.cs_assignment` của PH → seat CS → người đang giữ seat (không suy từ page Zalo)** → Team inbox: **CHĂM SÓC KHÁCH HÀNG**; không xếp lớp, không mở ticket mới.
 - PH muốn hoàn học phí, dừng học hoặc khiếu nại Sale → gửi mẫu M11 kèm link điều khoản dịch vụ, rồi note thông tin vào **chính ticket «Xếp lớp tự động» hiện tại** → đổi ticket type của ticket đó thành **«Hoàn phí trong giai đoạn chưa xếp lớp»** → đổi Assignee thành **UPSALES** → đổi Team inbox thành **SALES** (không mở ticket mới, không resolve ticket).
 
 ## 2. Hướng dẫn sử dụng

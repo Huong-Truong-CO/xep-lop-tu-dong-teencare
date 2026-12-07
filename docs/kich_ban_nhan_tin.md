@@ -4,7 +4,7 @@ Nguồn: Google Sheet nội bộ «AI deal lịch PH – Rule & Tin nhắn mẫu
 
 Kênh gửi: Pancake, nick «Xếp Lớp - Vận Hành», nhắn vào nhóm Zalo của PH và tag PH; chỉ 8h–22h. Bản rút gọn dùng trong bộ kiểm và các mẫu CO bổ sung sau (M11): [`prompts/ph_message_templates.md`](../prompts/ph_message_templates.md).
 
-> **Lưu ý thứ tự ưu tiên:** sheet là bản chép nguyên văn tại thời điểm 07/12/2026. Một số mẫu viết trước khi CO bổ sung rule ngày 07/12 (P13, Q12, Q23, Q25, Q27 ghi «không gửi tin / note ticket cho CS» khi PH đòi bảo lưu, dừng học, hoàn phí, khiếu nại). Khi lệch, theo rule mới trong [`docs/rules.md`](rules.md): **STT 70** (PH nhất quyết bảo lưu sau kịch bản M10 → ticket Intercom «Bảo lưu») và **STT 71** (đang deal lịch mà PH muốn hoàn học phí / dừng học / khiếu nại Sale → gửi M11, note ticket hiện tại, đổi type «Hoàn phí trong giai đoạn chưa xếp lớp», Assignee UPSALES, Team inbox SALES). Khiếu nại mentor vẫn theo STT 43.
+> 5 mẫu P13, Q12, Q23, Q25, Q27 đã được cập nhật ngay trong sheet ngày 07/12/2026 theo rule mới [`docs/rules.md`](rules.md) STT 70 (bảo lưu) và STT 71 (hoàn học phí / dừng học / khiếu nại Sale).
 
 **Số mẫu:** 32 tin nhắn mẫu + 37 câu hỏi PH & trả lời sẵn.
 
@@ -410,10 +410,16 @@ Dạ cô cảm ơn ba mẹ ạ. Để cô xếp lớp phù hợp với con nhấ
 **Khi nào dùng:** PH nói tạm nghỉ, bảo lưu, dừng, hoàn phí.
 
 ```
-(Không gửi tin cho PH – Rule STT 43.)
+Theo ý PH:
+• Bảo lưu / tạm nghỉ / hoãn học → gửi kịch bản bảo lưu M10.
+• Hoàn học phí / dừng học / khiếu nại Sale → gửi tin:
+Dạ em xin phép ghi nhận thông tin từ phía gia đình và báo lại nhà trường để, sau đó sẽ phản hồi lại gia đình trong thời gian sớm nhất. Em xin phép gửi gia đình mình file điều khoản dịch vụ, để cập nhật thông tin quyền lợi trước ạ
+https://www.teencare.vn/dieukhoan
 ```
 
-**Ý chính bắt buộc:** Không gửi tin.
+**Ý chính bắt buộc:** Bảo lưu: thuyết phục theo kịch bản M10; PH vẫn nhất quyết bảo lưu → note thông tin vào ticket «Xếp lớp tự động» hiện tại → đổi ticket type thành «Bảo lưu» → Assignee: CS phụ trách HS (tra trong DB) → Team inbox: CHĂM SÓC KHÁCH HÀNG; không xếp lớp, không mở ticket mới.
+Hoàn học phí / dừng học / khiếu nại Sale: gửi tin ghi nhận + link điều khoản → note thông tin vào ticket «Xếp lớp tự động» hiện tại → đổi ticket type thành «Hoàn phí trong giai đoạn chưa xếp lớp» → Assignee: UPSALES → Team inbox: SALES; dừng deal lịch, không mở ticket mới, không resolve.
+(Rule STT 70, 71 – chị chốt 07/12)
 
 **Biến cần điền:** (không có)
 
@@ -775,7 +781,7 @@ Với {phan_con_lai}, ba mẹ cứ thong thả xem lại, có lịch tiện thì
 Dạ cô rất xin lỗi ba mẹ vì chưa xếp được lịch như mong muốn, mong ba mẹ thông cảm giúp cô ạ. Khung ba mẹ chọn thì buổi Mentor 1-1 {ly_do_1_1}, còn lớp Kỹ năng sống đã đủ sĩ số. Cô đã tìm sẵn các lịch còn trống gần nhất cho cả hai lớp ở tin trên, ba mẹ chọn giúp cô nhé, chốt trước một phần cũng được ạ.
 ```
 
-**Bước tiếp theo của công cụ:** Nhắc lại lựa chọn của M05 (kiểm còn trống). Ý khiếu nại → note vào ticket «Xếp lớp tự động» hiện có cho CS (STT 43). Note ticket (STT 54).
+**Bước tiếp theo của công cụ:** Nhắc lại lựa chọn của M05 (kiểm còn trống). PH đòi hoàn học phí / dừng học / khiếu nại Sale → theo P13 (gửi tin ghi nhận + link điều khoản, note ticket «Xếp lớp tự động» hiện tại, đổi type «Hoàn phí trong giai đoạn chưa xếp lớp», Assignee UPSALES, Team inbox SALES – STT 71). Khiếu nại mentor → note vào ticket «Xếp lớp tự động» hiện có cho CS (STT 43). Note ticket (STT 54).
 
 ### Q13
 
@@ -930,9 +936,11 @@ Trong buổi học đầu mentor sẽ làm quen và tìm hiểu kỹ về con, b
 (Không trả lời nội dung khiếu nại.) Nếu cần phản hồi: «Dạ cô rất xin lỗi ba mẹ, cô đã ghi nhận ý kiến và chuyển bộ phận chăm sóc liên hệ ba mẹ ngay ạ.»
 ```
 
-**Bước tiếp theo của công cụ:** Khiếu nại mentor → không trả lời nội dung, note vào ticket «Xếp lớp tự động» hiện có cho CS (STT 43). Chỉ dùng P10 khi PH muốn đổi mentor mà KHÔNG khiếu nại.
+**Bước tiếp theo của công cụ:** Khiếu nại mentor → không trả lời nội dung, note vào ticket «Xếp lớp tự động» hiện có cho CS (STT 43). Chỉ dùng P10 khi PH muốn đổi mentor mà KHÔNG khiếu nại. PH đòi hoàn học phí / dừng học / khiếu nại Sale → theo P13 (gửi tin ghi nhận + link điều khoản, note ticket «Xếp lớp tự động» hiện tại, đổi type «Hoàn phí trong giai đoạn chưa xếp lớp», Assignee UPSALES, Team inbox SALES – STT 71).
 
 **Ghi chú chị sửa:** Chờ chị chốt: có gửi câu báo «đã chuyển bộ phận» hay im lặng hoàn toàn (mẫu P12/P13 hiện: không gửi tin – STT 43).
+
+> Ghi chú cũ trong sheet (trước 07/12). Nhánh hoàn học phí / dừng học / khiếu nại Sale và nhánh bảo lưu nay theo P13 + rule STT 70–71.
 
 ### Q24
 
@@ -955,12 +963,17 @@ Trong buổi học đầu mentor sẽ làm quen và tìm hiểu kỹ về con, b
 **Áp dụng cho:** Cả hai
 
 ```
-(Không gửi nội dung.) Nếu cần phản hồi: «Dạ cô đã nhận thông tin của ba mẹ, cô chuyển bộ phận chăm sóc liên hệ hỗ trợ ba mẹ ngay nhé ạ.»
+• «Cho con nghỉ một thời gian» / «Bảo lưu giúp ba mẹ» → gửi kịch bản bảo lưu M10.
+• «Không học nữa, hoàn phí» → gửi tin:
+Dạ em xin phép ghi nhận thông tin từ phía gia đình và báo lại nhà trường để, sau đó sẽ phản hồi lại gia đình trong thời gian sớm nhất. Em xin phép gửi gia đình mình file điều khoản dịch vụ, để cập nhật thông tin quyền lợi trước ạ
+https://www.teencare.vn/dieukhoan
 ```
 
-**Bước tiếp theo của công cụ:** Không trả lời nội dung. Note vào ticket «Xếp lớp tự động» hiện có cho CS theo STT 43 (1 HS = 1 ticket, STT 62 – không mở ticket mới). Dừng xếp + dừng nhắc (STT 12).
+**Bước tiếp theo của công cụ:** Theo P13. Bảo lưu: thuyết phục theo kịch bản M10; PH vẫn nhất quyết bảo lưu → note thông tin vào ticket «Xếp lớp tự động» hiện tại → đổi ticket type thành «Bảo lưu» → Assignee: CS phụ trách HS (tra trong DB) → Team inbox: CHĂM SÓC KHÁCH HÀNG; không xếp lớp, không mở ticket mới. Hoàn học phí / dừng học / khiếu nại Sale: gửi tin ghi nhận + link điều khoản → note thông tin vào ticket «Xếp lớp tự động» hiện tại → đổi ticket type thành «Hoàn phí trong giai đoạn chưa xếp lớp» → Assignee: UPSALES → Team inbox: SALES; dừng deal lịch, không mở ticket mới, không resolve. Dừng xếp + dừng nhắc (STT 12). (Rule STT 70, 71 – chị chốt 07/12)
 
 **Ghi chú chị sửa:** Chờ chị chốt: có gửi câu báo «đã chuyển bộ phận» hay im lặng hoàn toàn (mẫu P12/P13 hiện: không gửi tin – STT 43).
+
+> Ghi chú cũ trong sheet (trước 07/12). Nhánh hoàn học phí / dừng học / khiếu nại Sale và nhánh bảo lưu nay theo P13 + rule STT 70–71.
 
 ### Q26
 
@@ -986,7 +999,7 @@ Dạ cô rất xin lỗi ba mẹ vì để ba mẹ và con phải chờ lâu, mo
 Ba mẹ chọn giúp cô một lịch, cô chốt và gửi xác nhận cho con liền ạ.
 ```
 
-**Bước tiếp theo của công cụ:** Ưu tiên ca này; kiểm lại lịch còn trống. Tin có ý khiếu nại dịch vụ / đòi hoàn phí → không trả lời nội dung, note vào ticket «Xếp lớp tự động» hiện có cho CS (STT 43).
+**Bước tiếp theo của công cụ:** Ưu tiên ca này; kiểm lại lịch còn trống. PH đòi hoàn học phí / dừng học / khiếu nại Sale → theo P13 (gửi tin ghi nhận + link điều khoản, note ticket «Xếp lớp tự động» hiện tại, đổi type «Hoàn phí trong giai đoạn chưa xếp lớp», Assignee UPSALES, Team inbox SALES – STT 71). Khiếu nại dịch vụ khác → không trả lời nội dung, note vào ticket «Xếp lớp tự động» hiện có cho CS (STT 43).
 
 ### Q28
 
