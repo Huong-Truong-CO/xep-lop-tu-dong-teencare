@@ -61,7 +61,7 @@ Chi tiết {ba mẹ/mẹ} xem tại: https://www.teencare.vn/dieukhoan
 ```
 - Biến: {nick PH} (tag Zalo), {HS}, {ba mẹ/mẹ} (nhóm chỉ có nick mẹ → thân tin gọi «mẹ»), {ngay_muon_hoc}, {ly_do} (vd «con thi khảo sát xong»)
 - PH chọn **học luôn** → hỏi lịch như bình thường (M06 / `lay_lich_trong`).
-- PH **vẫn nhất quyết bảo lưu** → note thông tin vào **chính ticket «Xếp lớp tự động» hiện tại** → đổi ticket type thành **«Bảo lưu»** → Assignee: **CS (chăm sóc khách hàng) phụ trách HS, tra trong DB: bảng phân công CS `support.cs_assignment` của PH → seat CS → người đang giữ seat (không suy từ page Zalo)** → Team inbox: **CHĂM SÓC KHÁCH HÀNG**; không xếp lớp, không mở ticket mới (rule STT 70).
+- PH **vẫn nhất quyết bảo lưu** → lên **ticket Intercom MỚI** (tìm/gắn contact bằng **SĐT HS**; mô tả: **mã HS + chi tiết vấn đề**), ticket type **«Bảo lưu»** (**không chọn Assignee / Team inbox** – Intercom tự chuyển theo ticket type) → ticket «Xếp lớp tự động» hiện tại: **note lại thông tin, gồm việc đã lên ticket mới (kèm id/link ticket mới), rồi RESOLVE** – không đổi type ticket xếp lớp; không xếp lớp (rule STT 70).
 - Toàn bộ kịch bản trong sheet (32 mẫu tin + 37 câu hỏi PH & trả lời sẵn): [`docs/kich_ban_nhan_tin.md`](../docs/kich_ban_nhan_tin.md).
 
 ## M11 – Đang deal lịch, PH muốn hoàn học phí / dừng học / khiếu nại Sale (CO bổ sung 07/12)
@@ -70,12 +70,13 @@ Dạ em xin phép ghi nhận thông tin từ phía gia đình và báo lại nh�
 https://www.teencare.vn/dieukhoan
 ```
 - Nguyên văn CO đưa; dòng cuối là link điều khoản dịch vụ (chỗ CO ghi «gắn link điều khoản dịch vụ»).
-- Sau khi gửi → dừng deal lịch, note thông tin vào **chính ticket «Xếp lớp tự động» hiện tại** → đổi ticket type của ticket đó thành **«Hoàn phí trong giai đoạn chưa xếp lớp»** → đổi Assignee thành **UPSALES** → đổi Team inbox thành **SALES** (không mở ticket mới, không resolve ticket); không tự trả lời thêm về học phí / quyền lợi (rule STT 71).
+- Sau khi gửi → dừng deal lịch, lên **ticket Intercom MỚI** (tìm/gắn contact bằng **SĐT HS**; mô tả: **mã HS + chi tiết vấn đề**), ticket type **«Hoàn phí trong giai đoạn chưa xếp lớp»** (**không chọn Assignee / Team inbox** – Intercom tự chuyển theo ticket type) → ticket «Xếp lớp tự động» hiện tại: **note lại thông tin, gồm việc đã lên ticket mới (kèm id/link ticket mới), rồi RESOLVE** – không đổi type ticket xếp lớp; không tự trả lời thêm về học phí / quyền lợi (rule STT 71).
 
 ## Mẫu note ticket (audit log, thay CRM)
 - `Đã nhắn PH: "<nội dung tin>" - chờ phản hồi`
 - `PH chọn <lịch>`
 - `Đã xếp lớp <mã lớp> - lịch <thứ, giờ> (buổi đầu dd/mm)` → chuyển ticket sang resolved
 - `Chuyển CO: <lý do: nghi quá hạn học phí / chưa có hồ sơ LMS / deal chưa thanh toán ...> - chưa nhắn PH`
-- `PH nhất quyết bảo lưu - lý do: <lý do> - thời gian bảo lưu PH muốn: <...> - ngày học lại dự kiến: <...> - chuyển ticket: type «Bảo lưu», Assignee <CS phụ trách HS>, Team inbox CHĂM SÓC KHÁCH HÀNG` → không resolve (rule STT 70)
-- `Đã nhắn PH: "<M11>" - yêu cầu PH: <hoàn phí / dừng học / khiếu nại Sale> - <tóm tắt nội dung PH nhắn> - chuyển ticket: type «Hoàn phí trong giai đoạn chưa xếp lớp», Assignee UPSALES, Team inbox SALES` → không resolve (rule STT 71)
+- Mô tả ticket mới (cả 2 nhánh): `Mã HS: <mã HS>` + `Chi tiết: <vấn đề>` (bảo lưu: lý do, thời gian bảo lưu PH muốn, ngày học lại dự kiến; hoàn phí: yêu cầu, tóm tắt nội dung PH nhắn, tin M11 đã gửi)
+- `PH nhất quyết bảo lưu - chi tiết: <...> - đã lên ticket mới type «Bảo lưu»: <id/link ticket mới> - không xếp lớp - resolve ticket này (rule STT 70)` → resolve ticket xếp lớp
+- `Đã nhắn PH mẫu M11 (kèm link điều khoản) - PH muốn hoàn phí / dừng học / khiếu nại Sale - chi tiết: <...> - đã lên ticket mới type «Hoàn phí trong giai đoạn chưa xếp lớp»: <id/link ticket mới> - không xếp lớp - resolve ticket này (rule STT 71)` → resolve ticket xếp lớp
