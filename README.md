@@ -23,8 +23,12 @@ flowchart TD
     D -->|có| Q[Soạn tin hỏi lại PH<br/>mẫu M06]
     D -->|không| E[lay_lich_trong<br/>DB chỉ đọc: mentor rảnh,<br/>lớp KNS còn chỗ đúng khối,<br/>trừ chéo lịch 1-1 ↔ KNS]
     E -->|không khớp| F[Deal PH: gửi TOÀN BỘ lịch/lớp còn chỗ<br/>mẫu M01/M04 + nháp note «Đã nhắn PH …»]
-    E -->|khớp| G[Đẩy lịch chốt về MÁY XẾP LỚP<br/>luật v3 tạo lớp]
-    G --> H[Note «Đã xếp lớp … – lịch …»<br/>+ resolve ticket]
+    E -->|khớp| G[Chốt lịch với PH xong<br/>→ tạo lớp Mentor 1-1 «Xếp lớp» STT 33<br/>+ lấy link Meet từ lớp vừa tạo]
+    G --> K[Xếp lớp KNS<br/>+ lấy link Meet buổi hợp lệ đầu]
+    K --> T{Đủ link 1-1, KNS,<br/>3 link Thể chất theo khối?}
+    T -->|đủ| TC[Gửi tin chốt C01 / C02<br/>src/tin_chot_lich.py]
+    T -->|thiếu| NC[need_check: không gửi tin<br/>CO kiểm link]
+    TC --> H[Note «Đã xếp lớp … – lịch …»<br/>+ resolve ticket]
     F -->|PH trả lời| C
     Q -->|PH trả lời| C
     E -->|nghi quá hạn học phí, chưa có hồ sơ LMS,<br/>deal chưa thanh toán…| X[Chuyển CO xác nhận<br/>không nhắn PH]
@@ -34,6 +38,9 @@ flowchart TD
       F
       Q
       G
+      K
+      TC
+      NC
       H
       X
       BL
@@ -44,6 +51,9 @@ flowchart TD
 Chi tiết rule: [`docs/rules.md`](docs/rules.md) · hướng dẫn cho bot: [`prompts/bot_instructions.md`](prompts/bot_instructions.md).
 
 **Kênh nhắn PH:** Pancake, nick «Xếp Lớp - Vận Hành», nhắn vào nhóm Zalo của PH và tag PH; chỉ 8h–22h. Kịch bản và mẫu tin: [`prompts/ph_message_templates.md`](prompts/ph_message_templates.md); **toàn bộ kịch bản** (32 mẫu tin + 37 câu hỏi PH & trả lời sẵn, nguyên văn sheet nội bộ, đã ẩn thông tin): [`docs/kich_ban_nhan_tin.md`](docs/kich_ban_nhan_tin.md).
+
+**Sau khi chốt lịch** (rule STT 72): chốt lịch với PH xong → tạo lớp Mentor 1-1 (thao tác «Xếp lớp», STT 33) + lấy link Meet ngay từ lớp vừa tạo → xếp lớp KNS + lấy link (meeting_url buổi hợp lệ đầu) → gửi tin chốt C01/C02 với đủ link 1-1, link KNS và 3 link CLB Thể chất cố định theo khối (STT 60).
+- `src/tin_chot_lich.py`: `lay_link_1_1(...)` lấy link từ kết quả tạo lớp, không có thì đọc lại buổi 1-1 đầu của lớp vừa tạo (`src/sql/04_link_meet_1_1_lop_moi.sql.tpl`, chỉ SELECT); `lop_kns_tu_slot(slot)` lấy lịch + link KNS từ kết quả `lay_lich_trong`; `dung_tin_chot(...)` điền nguyên văn mẫu C01/C02. Thiếu link nào → `need_check`, không dựng tin. Module không tạo lớp, không gửi tin.
 
 **Hai nhánh ngoài deal lịch** (rule STT 70–71):
 - PH muốn bảo lưu → thuyết phục theo kịch bản M10; PH vẫn nhất quyết bảo lưu → lên **ticket Intercom MỚI** (tìm/gắn contact bằng **SĐT HS**; mô tả: **mã HS + chi tiết vấn đề**), ticket type **«Bảo lưu»** (**không chọn Assignee / Team inbox** – Intercom tự chuyển theo ticket type) → ticket «Xếp lớp tự động» hiện tại: **note lại thông tin, gồm việc đã lên ticket mới (kèm id/link ticket mới), rồi RESOLVE** – không đổi type ticket xếp lớp; không xếp lớp.
@@ -66,6 +76,7 @@ python3 demo.py                 # báo cáo OB mẫu -> JSON -> lay_lich_trong -
 python3 tests/test_parse_gio.py # test chuẩn hoá giờ thiếu sáng/chiều
 python3 tests/test_parse_ob_ph.py # test bước rút lịch (LLM giả lập, JSON hỏng, luật offline) – không gọi mạng
 python3 tests/test_chuyen_ticket.py # test kế hoạch ticket nhánh bảo lưu / hoàn phí – dữ liệu giả
+python3 tests/test_tin_chot_lich.py # test tin chốt C01/C02: đủ link mới dựng tin, thiếu link → need_check – link giả
 python3 -m src.parse_ob_ph "1:1 Thứ 7 : 3-3h30. KNS T4: 14h00-15h00"   # rút lịch 1 đoạn văn bản -> JSON
 ```
 
@@ -101,11 +112,11 @@ Kiểm tra an toàn: `src/run_readonly.py` từ chối mọi câu lệnh không 
 ```
 README.md · FORM_FINAL.md · .env.example · .gitignore · requirements.txt
 demo.py                      demo offline (dữ liệu tổng hợp)
-src/                         parse_ob_ph.py, lay_lich_trong.py, parse_gio.py, decide.py, chuyen_ticket.py, intercom_readonly.py, run_readonly.py, sql/*.sql.tpl
+src/                         parse_ob_ph.py, lay_lich_trong.py, parse_gio.py, decide.py, chuyen_ticket.py, tin_chot_lich.py, intercom_readonly.py, run_readonly.py, sql/*.sql.tpl
 prompts/                     parse_ob_ph.md, bot_instructions.md, ph_message_templates.md
 docs/                        rules.md, kich_ban_nhan_tin.md, ket_qua_bo_kiem.md, demo_output.txt, screenshots/
 data/sample/                 TSV tổng hợp cho demo
-tests/                       test_parse_gio.py, test_parse_ob_ph.py, test_chuyen_ticket.py
+tests/                       test_parse_gio.py, test_parse_ob_ph.py, test_chuyen_ticket.py, test_tin_chot_lich.py
 ```
 
 ## 3. Code và prompt
@@ -120,6 +131,7 @@ tests/                       test_parse_gio.py, test_parse_ob_ph.py, test_chuyen
 | Chuẩn hoá giờ | [`src/parse_gio.py`](src/parse_gio.py) | «3-3h30» → 15:00–15:30 (mặc định chiều/tối khi thiếu sáng/chiều) |
 | Bộ quyết định nháp | [`src/decide.py`](src/decide.py) | Từ kết quả `lay_lich_trong` → xếp luôn / deal / hỏi lại / chuyển CO, nháp tin + note, tự chấm (có vài nhánh đặc thù theo ca của bộ kiểm) |
 | Chuyển ticket 2 nhánh | [`src/chuyen_ticket.py`](src/chuyen_ticket.py) | `ke_hoach_chuyen_ticket(nhanh, *, ma_hs, sdt_hs, chi_tiet)`: nhánh `bao_luu` / `hoan_phi` → ticket mới (contact theo SĐT HS, type, mô tả mã HS + chi tiết; không Assignee / Team inbox) + tin M11 (hoàn phí) + note & resolve ticket xếp lớp (rule STT 70–71); chỉ dựng kế hoạch, không gọi API |
+| Tin chốt sau xếp lớp | [`src/tin_chot_lich.py`](src/tin_chot_lich.py) + [`src/sql/04_link_meet_1_1_lop_moi.sql.tpl`](src/sql/04_link_meet_1_1_lop_moi.sql.tpl) | Link 1-1 từ lớp vừa tạo (hoặc đọc lại buổi 1-1 đầu, chỉ SELECT), link KNS từ `lay_lich_trong`, 3 link Thể chất theo khối → nháp C01/C02; thiếu link → `need_check` (rule STT 72) |
 | Đọc Intercom | [`src/intercom_readonly.py`](src/intercom_readonly.py) | Chỉ đọc, che SĐT |
 
 Dòng dữ liệu của `lay_lich_trong` (đọc-only): `lms.mentor_availability_window` (+ngoại lệ/nghỉ), `lms.mentor_program_role` (nhãn nhóm 1-1), `lms.person_mentor.class_intake_scope` (loại «Chỉ nhận Matching»), `lms.class_group` / `session_series` / `session_roster` / `class_enrollment` (lớp KNS, sĩ số).

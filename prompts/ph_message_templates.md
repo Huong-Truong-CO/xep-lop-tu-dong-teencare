@@ -72,6 +72,14 @@ https://www.teencare.vn/dieukhoan
 - Nguyên văn CO đưa; dòng cuối là link điều khoản dịch vụ (chỗ CO ghi «gắn link điều khoản dịch vụ»).
 - Sau khi gửi → dừng deal lịch, lên **ticket Intercom MỚI** (tìm/gắn contact bằng **SĐT HS**; mô tả: **mã HS + chi tiết vấn đề**), ticket type **«Hoàn phí trong giai đoạn chưa xếp lớp»** (**không chọn Assignee / Team inbox** – Intercom tự chuyển theo ticket type) → ticket «Xếp lớp tự động» hiện tại: **note lại thông tin, gồm việc đã lên ticket mới (kèm id/link ticket mới), rồi RESOLVE** – không đổi type ticket xếp lớp; không tự trả lời thêm về học phí / quyền lợi (rule STT 71).
 
+## C01 / C02 – Tin chốt lịch: biến cần điền (nội dung mẫu: nguyên văn trong [`docs/kich_ban_nhan_tin.md`](../docs/kich_ban_nhan_tin.md), không sửa)
+- C01: HS khối 2-3 / 4-6 (link Thể chất lớp Kid); C02: HS khối 7-9 / 10-12 (link Thể chất lớp Teen, mỗi link kèm mã GV).
+- {HS}, {ma_HS}
+- {thu_KNS}, {gio_bat_dau_KNS}, {gio_ket_thuc_KNS}, {ngay_KNS}, **{link_meet_KNS}**: lớp KNS vừa xếp; link = meeting_url buổi hợp lệ đầu của lớp (cột `link_meet`, SQL `01_kns_lop_trong`).
+- {thu_1_1}, {gio_bat_dau_1_1}, {gio_ket_thuc_1_1}, {ngay_1_1}, **{link_meet_1_1}**: lớp Mentor 1-1 vừa tạo bằng «Xếp lớp» (STT 33); link lấy ngay từ kết quả tạo lớp, không kèm link thì đọc lại buổi 1-1 đầu (`src/sql/04_link_meet_1_1_lop_moi.sql.tpl`, chỉ SELECT).
+- {link_meet_clb} ×3 (+ ({ma_gv}) ×3 ở C02): 3 link CLB Thể chất cố định theo khối (STT 60), theo dòng «Lịch lớp thể chất» tab RULE XỬ LÝ SỐ.
+- Thứ tự: chốt lịch → tạo lớp 1-1 + lấy link → xếp KNS + lấy link → gửi C01/C02 (rule STT 72). **Thiếu bất kỳ link nào → không gửi, need_check.** Dựng nháp: `src/tin_chot_lich.py` (`dung_tin_chot`).
+
 ## Mẫu note ticket (audit log, thay CRM)
 - `Đã nhắn PH: "<nội dung tin>" - chờ phản hồi`
 - `PH chọn <lịch>`

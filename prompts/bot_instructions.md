@@ -15,7 +15,8 @@ Mục tiêu: xử lý ticket Intercom loại «Xếp lớp tự động» (1 tic
 4. Gọi `lay_lich_trong(hoc_sinh, preferred_days, preferred_time_slots, loai)` → khung trống hợp lệ (mentor 1-1 rảnh / lớp KNS còn chỗ đúng khối).
 5. **Không khớp** → soạn tin deal gửi PH (`prompts/ph_message_templates.md`) + nháp note `Đã nhắn PH: "<nội dung>" - chờ phản hồi`. PH trả lời → quay lại bước 3. Trong lúc deal, PH nhất quyết bảo lưu (→ lên ticket mới bằng SĐT HS, type «Bảo lưu») hoặc muốn hoàn học phí / dừng học / khiếu nại Sale (→ gửi M11, lên ticket mới bằng SĐT HS, type «Hoàn phí trong giai đoạn chưa xếp lớp»); Intercom tự chuyển Assignee / Team inbox theo type; cả hai: note ticket xếp lớp (kèm id/link ticket mới) rồi resolve → dừng deal (xem 2 nhánh cuối mục Rule chính).
 6. **Khớp** → đẩy lịch chốt về máy xếp lớp (ca (b): xem trước → đổi lịch).
-7. Note `Đã xếp lớp <mã lớp> - lịch <thứ, giờ>` và chuyển ticket sang resolved.
+7. **Sau khi chốt lịch (rule STT 72):** tạo lớp Mentor 1-1 bằng thao tác «Xếp lớp» (STT 33) + lấy link Meet ngay từ lớp vừa tạo (kết quả tạo lớp; không kèm link thì đọc lại buổi 1-1 đầu bằng `src/sql/04_link_meet_1_1_lop_moi.sql.tpl`, chỉ SELECT) → xếp lớp KNS + lấy link (meeting_url buổi hợp lệ đầu, cột `link_meet`) → dựng tin chốt C01 (khối 2-3 / 4-6) / C02 (khối 7-9 / 10-12) bằng `src/tin_chot_lich.py` với đủ link 1-1, link KNS, 3 link Thể chất theo khối (STT 60). Thiếu link nào → không gửi, đánh **need_check** cho CO.
+8. Note `Đã xếp lớp <mã lớp> - lịch <thứ, giờ>` và chuyển ticket sang resolved.
 
 ## Rule chính (đầy đủ: `docs/rules.md`)
 - **Điều kiện vào**: HS có deal đã thanh toán (một phần hoặc đủ), gói đang học, còn thiếu lớp 1-1 hoặc KNS, **đã OB xong** (chưa OB thì chưa xếp). Buổi đầu cách lúc chốt ≥ 24h.
