@@ -3,7 +3,7 @@
 **Kênh gửi:** Pancake, nick **«Xếp Lớp - Vận Hành»**, nhắn vào nhóm Zalo của PH và **tag PH** ở đầu tin (`@<tên PH>`). Chỉ nhắn 8h–22h. Repo không chứa id page, id nhóm, token hay tên/SĐT PH.
 
 Quy ước chung (CO chốt): xưng «cô», gọi PH là «ba mẹ», gọi HS là «con» hoặc «bạn» (không dùng «bé»); mở đầu đúng «Cô chào ba mẹ bạn {HS} ạ», **không tự giới thiệu**; chỉ nhắn trong khung 8h–22h. `{HS}` là biến điền tên HS (trong repo này không có tên thật).
-Bản đầy đủ các mẫu (M01–M10, C01–C03) nằm ở sheet nội bộ của đội; dưới đây là các mẫu dùng trong bộ kiểm, văn bản gốc đã bỏ mọi tên/mã thật. TODO: bổ sung M03, M05, M07–M09, C01–C03 nếu cần nộp đủ bộ mẫu.
+Bản đầy đủ toàn bộ kịch bản (M01–M10, P01–P14, N01–N03, C01–C05 và 37 câu hỏi PH & trả lời sẵn), chép nguyên văn từ sheet nội bộ và đã ẩn thông tin: [`docs/kich_ban_nhan_tin.md`](../docs/kich_ban_nhan_tin.md). Dưới đây là các mẫu dùng trong bộ kiểm (văn bản gốc đã bỏ mọi tên/mã thật) và mẫu CO bổ sung sau (M11).
 
 ## M01 – 1-1: mentor kín lịch đúng giờ PH chọn, còn lịch khác
 ```
@@ -48,20 +48,21 @@ Cô chào ba mẹ bạn {HS} ạ. Cảm ơn ba mẹ đã tin tưởng đồng h�
 Ba mẹ nhắn kiểu «T3 20:00» là cô hiểu ngay ạ. Có lịch là cô sẽ xếp lớp cho con và báo lại ba mẹ liền ạ.
 ```
 
-## M10 – PH muốn hoãn ngày bắt đầu / muốn bảo lưu → kịch bản thuyết phục (gửi quy định bảo lưu, mời chọn bảo lưu hay học luôn)
+## M10 – PH muốn hoãn ngày bắt đầu / muốn bảo lưu → kịch bản thuyết phục (nguyên văn sheet «AI deal lịch PH»)
 ```
-@<PH> Cô chào ba mẹ bạn {HS} ạ.
-Cô nhận được thông tin ba mẹ muốn cho con bắt đầu học sau ngày {ngay}, tức là ba mẹ muốn bảo lưu khóa học của con trước, đúng không ạ?
-Về bảo lưu, cô gửi ba mẹ quy định của TeenCare (Điều 1 và Điều 4 – Điều khoản sử dụng dịch vụ):
+{nick PH} Cô chào ba mẹ bạn {HS} ạ.
+Cô nhận được thông tin {ba mẹ/mẹ} muốn cho con bắt đầu học sau ngày {ngay_muon_hoc}, khi {ly_do}, tức là {ba mẹ/mẹ} muốn bảo lưu khóa học của con trước, đúng không ạ?
+Về bảo lưu, cô gửi {ba mẹ/mẹ} quy định của TeenCare (Điều 1 và Điều 4 – Điều khoản sử dụng dịch vụ):
 - Thời hạn khóa học được tính từ buổi học đầu tiên, hoặc tối đa 10 ngày kể từ khi kích hoạt tài khoản; nếu muốn lùi ngày bắt đầu thì cần làm bảo lưu.
 - Mỗi khóa học chỉ được bảo lưu 1 lần, tối đa 01 tháng tính từ ngày làm bảo lưu; khi bảo lưu gia đình cần cung cấp lý do/bằng chứng chính đáng.
 - Hết thời gian bảo lưu mà con chưa học lại thì khóa học vẫn tự động tính thời gian sử dụng.
-Chi tiết ba mẹ xem tại: https://www.teencare.vn/dieukhoan
-Ba mẹ phản hồi giúp cô: mình vẫn cho con bảo lưu, hay cho con học luôn ạ? Nếu học luôn, mỗi tuần con chỉ có 1 buổi Kỹ năng sống 1 tiếng và 1 buổi học với mentor 1-1 30 phút, cô sẽ xếp khung giờ nhẹ nhàng cho con ạ.
+Chi tiết {ba mẹ/mẹ} xem tại: https://www.teencare.vn/dieukhoan
+{Ba mẹ/Mẹ} phản hồi giúp cô: mình vẫn cho con bảo lưu đến sau {ngay_muon_hoc}, hay cho con học luôn ạ? Nếu học luôn, mỗi tuần con chỉ có 1 buổi Kỹ năng sống 1 tiếng và 1 buổi học với mentor 1-1 30 phút, cô sẽ xếp khung giờ nhẹ nhàng để con vẫn giữ được nhịp ôn thi ạ.
 ```
+- Biến: {nick PH} (tag Zalo), {HS}, {ba mẹ/mẹ} (nhóm chỉ có nick mẹ → thân tin gọi «mẹ»), {ngay_muon_hoc}, {ly_do} (vd «con thi khảo sát xong»)
 - PH chọn **học luôn** → hỏi lịch như bình thường (M06 / `lay_lich_trong`).
 - PH **vẫn nhất quyết bảo lưu** → lên ticket Intercom, ticket type **«Bảo lưu»**, không xếp lớp (rule STT 70).
-- Nhịp học trong tin theo gói của HS (ví dụ trên là gói Huấn luyện).
+- Toàn bộ kịch bản trong sheet (32 mẫu tin + 37 câu hỏi PH & trả lời sẵn): [`docs/kich_ban_nhan_tin.md`](../docs/kich_ban_nhan_tin.md).
 
 ## M11 – Đang deal lịch, PH muốn hoàn học phí / dừng học / khiếu nại Sale (CO bổ sung 07/12)
 ```
