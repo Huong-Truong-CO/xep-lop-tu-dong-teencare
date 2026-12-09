@@ -343,7 +343,7 @@ Ba mẹ thấy lịch nào tiện thì nhắn cô nhé, cô chốt lịch cho co
 
 ### P09
 
-**Tình huống:** [KNS] PH đã từ chối DỨT KHOÁT mọi lớp KNS còn trống (sau khi đã thuyết phục – P14) → cô ghi nhận + note ticket «Xếp lớp tự động» (không hứa mở lớp)  
+**Tình huống:** [KNS] PH đã từ chối DỨT KHOÁT mọi lớp KNS còn trống (sau khi đã thuyết phục – P14) → cô ghi nhận + lên ticket «Mở lớp KNS» + note ticket «Xếp lớp tự động» (không hứa mở lớp)  
 **Áp dụng cho:** KNS  
 **Khi nào dùng:** Chỉ dùng khi đã gửi danh sách lớp còn trống (M04 / M05 / P05 / P06) VÀ đã thuyết phục (P14), mà PH vẫn nói rõ con không học được lớp nào (vd. «con chỉ học được 19h thôi», «cuối tuần con cũng không học được»). Còn đang deal / PH mới chỉ chê giờ → KHÔNG dùng P09, dùng P14 (STT 63).
 
@@ -355,6 +355,8 @@ Cô đã ghi nhận mong muốn của ba mẹ và chuyển bộ phận phụ tr�
 **Ý chính bắt buộc:** 1) Thấu hiểu + cảm ơn. 2) Xin lỗi + mong thông cảm. 3) Cô ghi nhận, chuyển bộ phận phụ trách xem xét – KHÔNG hứa mở lớp, không hứa ngày. 4) Vẫn để ngỏ các lớp còn trống đã gửi.
 
 **Biến cần điền:** {gio_PH}
+
+**Bước tiếp theo của công cụ (CO bổ sung 09/12, rule STT 74):** Lớp đúng khối ở khung {gio_PH} đã full 10/10 (tính cả bảo lưu) và không còn lớp cùng khối trống ở khung đó → sau khi gửi P09, lên **ticket Intercom MỚI** (tìm/gắn contact bằng SĐT HS; mô tả: mã HS + khối, thứ + giờ PH muốn, lớp đã full, các khung đã đề xuất PH từ chối), ticket type **«Mở lớp KNS»**, không chọn Assignee / Team inbox. Ticket «Xếp lớp tự động»: note kèm id/link ticket «Mở lớp KNS»; 1-1 vẫn xếp nếu đã chốt; resolve khi 1-1 xong hoặc không có 1-1 (1-1 còn deal thì chưa resolve).
 
 ### P10
 
@@ -725,7 +727,7 @@ Các lớp đúng khối của con còn chỗ:
 Ba mẹ thấy lớp nào tiện thì nhắn cô nhé, cô chốt cho con ngay ạ.
 ```
 
-**Bước tiếp theo của công cụ:** Rule: KNS chỉ xếp đúng khối/nhóm tuổi (STT 25–26, bắt buộc, không lệch khối). PH chê giờ các lớp đúng khối → P14 (thuyết phục, STT 63); từ chối dứt khoát mọi lớp → P09 (ghi nhận + note ticket, không hứa mở lớp – STT 27).
+**Bước tiếp theo của công cụ:** Rule: KNS chỉ xếp đúng khối/nhóm tuổi (STT 25–26, bắt buộc, không lệch khối). PH chê giờ các lớp đúng khối → P14 (thuyết phục, STT 63); từ chối dứt khoát mọi lớp → P09 (ghi nhận + ticket «Mở lớp KNS» + note ticket, không hứa mở lớp – STT 27, 74).
 
 ### Q09
 
@@ -741,7 +743,7 @@ Cô gợi ý ba mẹ thử sắp xếp cho con theo một trong hai hướng nà
 Các lớp đều là các bạn cùng lứa tuổi với con, con vào học được ngay từ tuần này. Ba mẹ cân nhắc giúp cô 1 lớp để con không bị lỡ chương trình nhé ạ.
 ```
 
-**Bước tiếp theo của công cụ:** Chưa gửi P14 → trả lời như trên (thuyết phục, STT 63). {huong_1}/{huong_2} như P14 (vd. «Lớp tối thứ 7, 20:00–21:00: mỗi tuần con chỉ học 1 buổi, hôm sau Chủ nhật con được nghỉ…»; «Lớp Chủ nhật ban ngày, {cac_khung_CN}: học ban ngày con tỉnh táo hơn»), chỉ lấy lớp thực tế còn trống. Không hứa mở lớp, không ghi nhận / báo nhà trường (STT 27, 63). PH chọn → P01. Đã thuyết phục mà PH vẫn khẳng định không học được lớp nào → P09 (ghi nhận + note ticket). Note ticket «Xếp lớp tự động» (STT 54).
+**Bước tiếp theo của công cụ:** Chưa gửi P14 → trả lời như trên (thuyết phục, STT 63). {huong_1}/{huong_2} như P14 (vd. «Lớp tối thứ 7, 20:00–21:00: mỗi tuần con chỉ học 1 buổi, hôm sau Chủ nhật con được nghỉ…»; «Lớp Chủ nhật ban ngày, {cac_khung_CN}: học ban ngày con tỉnh táo hơn»), chỉ lấy lớp thực tế còn trống. Không hứa mở lớp, không ghi nhận / báo nhà trường (STT 27, 63). PH chọn → P01. Đã thuyết phục mà PH vẫn khẳng định không học được lớp nào → P09 (ghi nhận) + lên ticket mới type «Mở lớp KNS» bằng SĐT HS (STT 74). Note ticket «Xếp lớp tự động» kèm id/link ticket «Mở lớp KNS» (STT 54, 74).
 
 ### Q10
 
@@ -757,7 +759,7 @@ Ba mẹ cân nhắc giúp cô một trong hai cách này nhé:
 Con được học ngay cùng các bạn đúng lứa tuổi, ba mẹ chọn giúp cô 1 lớp tiện nhất cho con nhé ạ.
 ```
 
-**Bước tiếp theo của công cụ:** Như P14 (STT 63): gợi ý theo lớp THỰC TẾ còn trống đúng khối (STT 38); không có lớp T7 20h / CN ban ngày thì đổi dòng tương ứng theo ghi chú biến của P14. Không mời báo giờ khác, không ghi nhận / báo nhà trường (STT 27, 63). PH chọn → P01. Từ chối dứt khoát mọi lớp → P09 (ghi nhận + note ticket).
+**Bước tiếp theo của công cụ:** Như P14 (STT 63): gợi ý theo lớp THỰC TẾ còn trống đúng khối (STT 38); không có lớp T7 20h / CN ban ngày thì đổi dòng tương ứng theo ghi chú biến của P14. Không mời báo giờ khác, không ghi nhận / báo nhà trường (STT 27, 63). PH chọn → P01. Từ chối dứt khoát mọi lớp → P09 (ghi nhận) + ticket «Mở lớp KNS» + note ticket (STT 74).
 
 ### Q11
 
@@ -876,7 +878,7 @@ Cô đã tìm một vài lịch còn trống gần nhất với mong muốn củ
 Ba mẹ thấy lịch nào tiện thì nhắn cô nhé. {cau_ket}
 ```
 
-**Bước tiếp theo của công cụ:** Trước khi trả lời: kiểm có mentor/lớp đúng giờ PH chọn không (có → xếp, P04). Không → P06. PH vẫn chỉ học được giờ đó: KNS: chưa từ chối dứt khoát → P14 (thuyết phục, STT 63); từ chối dứt khoát mọi lớp → P09 (ghi nhận + note ticket, không hứa mở lớp); 1-1 → M02 (lịch cả tuần) → STT 59 nếu vẫn không khớp. {cau_ket}: 1-1 = «Nếu lịch trên không hợp lý, ba mẹ cho cô biết thêm giờ con rảnh, cô sẽ cố gắng xếp lớp phù hợp cho con.» / KNS = «Các lớp Kỹ năng sống trên đã ổn định lịch, ba mẹ thông cảm chọn giúp con 1 lớp còn trống để con vào học ngay nhé ạ.»
+**Bước tiếp theo của công cụ:** Trước khi trả lời: kiểm có mentor/lớp đúng giờ PH chọn không (có → xếp, P04). Không → P06. PH vẫn chỉ học được giờ đó: KNS: chưa từ chối dứt khoát → P14 (thuyết phục, STT 63); từ chối dứt khoát mọi lớp → P09 (ghi nhận + ticket «Mở lớp KNS» + note ticket, không hứa mở lớp – STT 74); 1-1 → M02 (lịch cả tuần) → STT 59 nếu vẫn không khớp. {cau_ket}: 1-1 = «Nếu lịch trên không hợp lý, ba mẹ cho cô biết thêm giờ con rảnh, cô sẽ cố gắng xếp lớp phù hợp cho con.» / KNS = «Các lớp Kỹ năng sống trên đã ổn định lịch, ba mẹ thông cảm chọn giúp con 1 lớp còn trống để con vào học ngay nhé ạ.»
 
 **Ghi chú chị sửa:** Chờ chị chốt: {khung_gio_truong} – khung giờ học của trường cho 1-1 và KNS (rule chưa có số cụ thể, không tự điền).
 
@@ -1128,6 +1130,6 @@ Cô gợi ý ba mẹ hai hướng này cho con nhé:
 Các lớp này đều là các bạn cùng lứa tuổi với con, con vào học được ngay từ tuần này. Ba mẹ cân nhắc giúp cô chọn 1 lớp phù hợp nhất để con không bị lỡ chương trình nhé ạ.
 ```
 
-**Bước tiếp theo của công cụ:** Dùng P14 (STT 63): thay {khung_ph}, {khoi}, {cac_khung_CN} theo lớp thực tế còn trống. KHÔNG trả lời kiểu «cô ghi nhận mong muốn / báo lại khi có lớp». PH chọn → P01. Từ chối dứt khoát mọi lớp còn trống → P09 (ghi nhận + note ticket). Note ticket «Xếp lớp tự động» (STT 54).
+**Bước tiếp theo của công cụ:** Dùng P14 (STT 63): thay {khung_ph}, {khoi}, {cac_khung_CN} theo lớp thực tế còn trống. KHÔNG trả lời kiểu «cô ghi nhận mong muốn / báo lại khi có lớp». PH chọn → P01. Từ chối dứt khoát mọi lớp còn trống → P09 (ghi nhận) + ticket «Mở lớp KNS» (STT 74). Note ticket «Xếp lớp tự động» (STT 54).
 
 **Ghi chú chị sửa:** Thêm 05/12 sau role-play (câu PH hỏi thật lúc test). Mã nối tiếp sau Q36.

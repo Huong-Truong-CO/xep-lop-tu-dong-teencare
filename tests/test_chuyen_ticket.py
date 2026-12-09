@@ -1,4 +1,4 @@
-"""Test kế hoạch chuyển ticket 2 nhánh bảo lưu / hoàn phí (src/chuyen_ticket.py) – dữ liệu giả, không gọi mạng."""
+"""Test kế hoạch chuyển ticket nhánh bảo lưu / hoàn phí / mở lớp KNS (src/chuyen_ticket.py) – dữ liệu giả, không gọi mạng."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
 import chuyen_ticket as C
@@ -83,6 +83,63 @@ def test_bao_luu_mot_rule_chung_khong_co_nhanh_truoc_deal():
         raise AssertionError('bảo lưu không có nhánh trước deal')
     k = C.ke_hoach_chuyen_ticket('bao_luu', ma_hs='HS_DEMO', sdt_hs=SDT, chi_tiet='PH xác nhận bảo lưu sau M10')
     assert k['rule'] == 'STT 70' and k['ticket_moi']['ticket_type'] == 'Bảo lưu' and k['ticket_xep_lop']['resolve'] is True
+
+
+# --- Nhánh «Mở lớp KNS» (STT 74, CO chốt 09/12) ---
+LOP_FULL = [{'ma_lop': 'KNS_DEMO_T3_20', 'si_so': 10, 'suc_chua': 10}]   # 10/10 gồm bảo lưu – dữ liệu giả
+DE_XUAT = ['T7 20:00–21:00', 'CN 09:00–10:00']
+
+
+def _mo_lop(**kw):
+    a = dict(ma_hs='HS_DEMO', sdt_hs=SDT, khoi='4-6', lich_ph_muon='thứ 3 20:00', lop_full=LOP_FULL,
+             khung_da_de_xuat=DE_XUAT, ph_tu_choi_dut_khoat=True)
+    a.update(kw)
+    return C.ke_hoach_mo_lop_kns(**a)
+
+
+def test_mo_lop_kns_ticket_moi_type_mo_lop_kns_khong_assignee():
+    k = _mo_lop()
+    t = k['ticket_moi']
+    assert k['rule'] == 'STT 74' and set(t) == {'contact_sdt', 'ticket_type', 'mo_ta'}   # không assignee / team inbox
+    assert t['contact_sdt'] == '0900000000' and t['ticket_type'] == 'Mở lớp KNS'
+    for x in ('Mã HS: HS_DEMO', 'khối 4-6', 'thứ 3 20:00', 'KNS_DEMO_T3_20 (10/10', 'T7 20:00–21:00, CN 09:00–10:00'):
+        assert x in t['mo_ta'], x
+    # tin PH giữ nguyên P09 (ghi nhận, báo lại), không hứa mở lớp
+    assert 'thứ 3 20:00' in k['tin_gui_ph'] and 'báo lại ba mẹ' in k['tin_gui_ph'] and 'mở lớp' not in k['tin_gui_ph'].lower()
+
+
+def test_mo_lop_kns_ticket_xep_lop_theo_phan_1_1():
+    k = _mo_lop()                                     # không có 1-1 → note + resolve
+    x = k['ticket_xep_lop']
+    assert x['doi_type'] is False and x['resolve'] is True and k['tin_chot'] is None
+    assert '«Mở lớp KNS»: {id/link ticket mới}' in x['note_mau'] and 'resolve' in x['note_mau']
+    k = _mo_lop(phan_1_1='da_xep', ma_lop_1_1='1-1_DEMO')   # 1-1 đã xếp → vẫn resolve, tin chốt need_check (STT 72)
+    assert k['ticket_xep_lop']['resolve'] is True and k['tin_chot'] == 'need_check'
+    assert '1-1_DEMO' in k['ticket_xep_lop']['note_mau']
+    k = _mo_lop(phan_1_1='dang_deal')                 # 1-1 còn deal → chưa resolve
+    assert k['ticket_xep_lop']['resolve'] is False and 'chưa resolve' in k['ticket_xep_lop']['note_mau']
+    n = C.note_mo_lop_kns(khoi='4-6', lich_ph_muon='thứ 3 20:00', ticket_moi='https://example.invalid/ticket/1')
+    assert 'https://example.invalid/ticket/1' in n
+
+
+def test_mo_lop_kns_chan_ca_chua_du_dieu_kien():
+    cases = [dict(ph_tu_choi_dut_khoat=False),                                   # chưa từ chối dứt khoát → P14
+             dict(lop_full=[{'ma_lop': 'KNS_DEMO', 'si_so': 9, 'suc_chua': 10}]),  # lớp còn chỗ → xếp luôn
+             dict(phan_1_1='da_xep'),                                             # thiếu mã lớp 1-1
+             dict(phan_1_1='xyz'), dict(khoi=''), dict(sdt_hs='123')]
+    for kw in cases:
+        try:
+            _mo_lop(**kw)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError(f'phải chặn: {kw}')
+    try:
+        C.note_mo_lop_kns(khoi='4-6', lich_ph_muon='thứ 3 20:00', ticket_moi='')
+    except ValueError:
+        pass
+    else:
+        raise AssertionError('phải có id/link ticket mới')
 
 
 if __name__ == '__main__':

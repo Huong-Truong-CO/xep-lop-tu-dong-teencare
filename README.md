@@ -34,6 +34,7 @@ flowchart TD
     E -->|nghi quá hạn học phí, chưa có hồ sơ LMS,<br/>deal chưa thanh toán…| X[Chuyển CO xác nhận<br/>không nhắn PH]
     F -->|PH nhất quyết bảo lưu<br/>sau kịch bản M10| BL[Lên ticket MỚI bằng SĐT HS, type «Bảo lưu»<br/>Intercom tự chuyển theo type<br/>→ note + resolve ticket Xếp lớp tự động]
     F -->|PH muốn hoàn học phí / dừng học /<br/>khiếu nại Sale, mentor| HP[Gửi mẫu M11 + link điều khoản<br/>→ lên ticket MỚI bằng SĐT HS, type<br/>«Hoàn phí trong giai đoạn chưa xếp lớp»<br/>Intercom tự chuyển theo type<br/>→ note + resolve ticket Xếp lớp tự động]
+    F -->|KNS: lớp đúng giờ full 10/10,<br/>PH từ chối dứt khoát mọi lớp còn chỗ| MK[Gửi P09 ghi nhận, báo lại<br/>→ lên ticket MỚI bằng SĐT HS, type «Mở lớp KNS»<br/>Intercom tự chuyển theo type<br/>→ note ticket Xếp lớp tự động; 1-1 vẫn xếp<br/>resolve khi 1-1 xong]
     C -->|trước khi nhắn deal: OB/ticket ghi<br/>hoàn phí, dừng học, khiếu nại| TD[Không nhắn PH<br/>note ticket Xếp lớp tự động<br/>24h sau check lại]
     subgraph NHAP[Giai đoạn hiện tại: CHỈ SOẠN NHÁP — người duyệt mọi bước gửi/xếp/note/resolve]
       F
@@ -62,6 +63,7 @@ Chi tiết rule: [`docs/rules.md`](docs/rules.md) · hướng dẫn cho bot: [`p
 - Trong lúc deal lịch, PH muốn hoàn học phí, dừng học hoặc khiếu nại (Sale, mentor, dịch vụ) → gửi mẫu M11 kèm link điều khoản dịch vụ, rồi lên **ticket Intercom MỚI** (tìm/gắn contact bằng **SĐT HS**; mô tả: **mã HS + chi tiết vấn đề**), ticket type **«Hoàn phí trong giai đoạn chưa xếp lớp»** (**không chọn Assignee / Team inbox** – Intercom tự chuyển theo ticket type) → ticket «Xếp lớp tự động» hiện tại: **note lại thông tin, gồm việc đã lên ticket mới (kèm id/link ticket mới), rồi RESOLVE** – không đổi type ticket xếp lớp.
 - **Hoàn phí / dừng học / khiếu nại TRƯỚC giai đoạn nhắn deal lịch** (vd báo cáo OB / ticket ghi; chưa nhắn PH) → **không nhắn gì cho PH**, không lên ticket mới, chỉ note vào ticket «Xếp lớp tự động» và **24h sau check lại** (STT 73; `giai_doan="truoc_deal"` → `recheck_sau_gio=24`; bảo lưu không có nhánh này).
 - PH hỏi học phí / gói / khuyến mãi → bot không trả lời, Sale trả lời; chỉ note ticket (STT 43).
+- **KNS full, PH không nhận lớp khác** (STT 74, CO chốt 09/12): lớp KNS đúng khối ở khung PH muốn đã full 10/10 (tính cả bảo lưu), không còn lớp cùng khối trống ở khung đó, PH từ chối dứt khoát toàn bộ lớp cùng khối còn chỗ (đã thuyết phục P14) → vẫn gửi P09 (cô ghi nhận, kiểm tra lịch rồi báo lại; không hứa mở lớp) rồi lên **ticket Intercom MỚI** (SĐT HS; mô tả: mã HS + khối, thứ + giờ PH muốn, lớp đã full, các khung đã đề xuất PH từ chối), ticket type **«Mở lớp KNS»** (không chọn Assignee / Team inbox) → ticket «Xếp lớp tự động»: note kèm id/link ticket «Mở lớp KNS»; Mentor 1-1 vẫn xếp nếu đã chốt (tin chốt C01/C02 thiếu link KNS → need_check); resolve khi 1-1 xong hoặc không có 1-1, 1-1 còn deal thì chưa resolve. Dựng bằng `ke_hoach_mo_lop_kns(...)`.
 - Kế hoạch từng bước dựng bằng `src/chuyen_ticket.py` (`ke_hoach_chuyen_ticket`): dữ liệu ticket mới (SĐT, type, mô tả), tin M11 và note mẫu cho ticket xếp lớp; hàm **không** gọi Intercom, không tạo ticket. Thiếu mã HS / chi tiết, SĐT sai, hoặc thiếu id/link ticket mới → báo lỗi, không tự đoán.
 
 ## 2. Hướng dẫn sử dụng
@@ -79,7 +81,7 @@ Chi tiết rule: [`docs/rules.md`](docs/rules.md) · hướng dẫn cho bot: [`p
 python3 demo.py                 # báo cáo OB mẫu -> JSON -> lay_lich_trong -> đề xuất + nháp tin PH
 python3 tests/test_parse_gio.py # test chuẩn hoá giờ thiếu sáng/chiều
 python3 tests/test_parse_ob_ph.py # test bước rút lịch (LLM giả lập, JSON hỏng, luật offline) – không gọi mạng
-python3 tests/test_chuyen_ticket.py # test kế hoạch ticket nhánh bảo lưu / hoàn phí – dữ liệu giả
+python3 tests/test_chuyen_ticket.py # test kế hoạch ticket nhánh bảo lưu / hoàn phí / mở lớp KNS – dữ liệu giả
 python3 tests/test_tin_chot_lich.py # test tin chốt C01/C02: đủ link mới dựng tin, thiếu link → need_check – link giả
 python3 -m src.parse_ob_ph "1:1 Thứ 7 : 3-3h30. KNS T4: 14h00-15h00"   # rút lịch 1 đoạn văn bản -> JSON
 ```
@@ -134,7 +136,7 @@ tests/                       test_parse_gio.py, test_parse_ob_ph.py, test_chuyen
 | `lay_lich_trong` | [`src/lay_lich_trong.py`](src/lay_lich_trong.py) + [`src/sql/`](src/sql) | Sinh SQL SELECT từ template, đọc kết quả, lọc/xếp hạng khung trống: mentor 1-1 rảnh (loại «chỉ nhận Matching», buổi đầu ≥ 24h, trừ lịch HS) và lớp KNS còn chỗ đúng khối |
 | Chuẩn hoá giờ | [`src/parse_gio.py`](src/parse_gio.py) | «3-3h30» → 15:00–15:30 (mặc định chiều/tối khi thiếu sáng/chiều) |
 | Bộ quyết định nháp | [`src/decide.py`](src/decide.py) | Từ kết quả `lay_lich_trong` → xếp luôn / deal / hỏi lại / chuyển CO, nháp tin + note, tự chấm (có vài nhánh đặc thù theo ca của bộ kiểm) |
-| Chuyển ticket 2 nhánh | [`src/chuyen_ticket.py`](src/chuyen_ticket.py) | `ke_hoach_chuyen_ticket(nhanh, *, ma_hs, sdt_hs, chi_tiet)`: nhánh `bao_luu` / `hoan_phi` → ticket mới (contact theo SĐT HS, type, mô tả mã HS + chi tiết; không Assignee / Team inbox) + tin M11 (hoàn phí) + note & resolve ticket xếp lớp (rule STT 70–71); chỉ dựng kế hoạch, không gọi API |
+| Chuyển ticket (bảo lưu / hoàn phí / mở lớp KNS) | [`src/chuyen_ticket.py`](src/chuyen_ticket.py) | `ke_hoach_mo_lop_kns(...)` → ticket mới type «Mở lớp KNS» + P09 + note ticket xếp lớp (STT 74); `ke_hoach_chuyen_ticket(nhanh, *, ma_hs, sdt_hs, chi_tiet)`: nhánh `bao_luu` / `hoan_phi` → ticket mới (contact theo SĐT HS, type, mô tả mã HS + chi tiết; không Assignee / Team inbox) + tin M11 (hoàn phí) + note & resolve ticket xếp lớp (rule STT 70–71); chỉ dựng kế hoạch, không gọi API |
 | Tin chốt sau xếp lớp | [`src/tin_chot_lich.py`](src/tin_chot_lich.py) + [`src/sql/04_link_meet_1_1_lop_moi.sql.tpl`](src/sql/04_link_meet_1_1_lop_moi.sql.tpl) | Link 1-1 từ lớp vừa tạo (hoặc đọc lại buổi 1-1 đầu, chỉ SELECT), link KNS từ `lay_lich_trong`, 3 link Thể chất theo khối → nháp C01/C02; thiếu link → `need_check` (rule STT 72) |
 | Đọc Intercom | [`src/intercom_readonly.py`](src/intercom_readonly.py) | Chỉ đọc, che SĐT |
 

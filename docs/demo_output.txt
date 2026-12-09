@@ -16,4 +16,15 @@
    | 4. CN, 09:00–10:00
    | Ba mẹ thấy lớp nào tiện thì nhắn cô nhé.
 5) Nháp note ticket: Đã nhắn PH: "<tin trên>" - chờ phản hồi | Đã xếp lớp <mã lớp 1-1 do máy tạo> - lịch thứ 7, 15:00–15:30
-6) Chế độ hiện tại: CHỈ NHÁP – tự gửi tin / tự tạo lớp / tự note-resolve = 0
+6) Nếu PH đã được thuyết phục (P14) mà vẫn từ chối dứt khoát mọi lớp KNS còn chỗ (rule STT 74, dữ liệu giả):
+   Tin PH (P09):
+   | Dạ cô hiểu rồi ạ, cô cảm ơn ba mẹ đã chia sẻ rõ lịch của con. Cô rất xin lỗi vì hiện chưa có lớp Kỹ năng sống còn trống phù hợp với khung thứ 3 20:00, mong ba mẹ thông cảm giúp cô ạ.
+   | Cô đã ghi nhận mong muốn của ba mẹ và chuyển bộ phận phụ trách xem xét, có thông tin cô sẽ báo lại ba mẹ ngay. Trong thời gian này, nếu con sắp xếp được 1 trong các lớp còn trống cô gửi trước đó, ba mẹ cứ nhắn cô để con được vào học sớm nhé ạ.
+   Ticket MỚI (nháp, không tạo thật): type «Mở lớp KNS», contact theo SĐT HS, không Assignee/Team inbox
+   | Mã HS: HS_DEMO
+   | Chi tiết: PH cần mở lớp KNS khối 4-6 - lịch PH muốn: thứ 3 20:00
+   | Lớp đã full ở khung này: KNS_DEMO_T3_20 (10/10, gồm bảo lưu)
+   | Các khung đã đề xuất, PH từ chối: T2 20:00, T5 20:00, T7 20:00, CN 09:00
+   | Đã gửi PH tin P09 (ghi nhận, kiểm tra lịch rồi báo lại; không hứa mở lớp)
+   Ticket «Xếp lớp tự động»: resolve=True - note: KNS khối 4-6 - lịch PH muốn thứ 3 20:00: lớp đã full, PH từ chối các lớp còn chỗ - đã gửi PH P09 - đã lên ticket mới type «Mở lớp KNS»: {id/link ticket mới} - Đã xếp lớp Mentor 1-1 <mã lớp 1-1 do máy tạo> - tin chốt C01/C02 chờ lớp KNS (need_check) - KNS theo dõi ở ticket «Mở lớp KNS» - resolve ticket này (rule STT 74)
+7) Chế độ hiện tại: CHỈ NHÁP – tự gửi tin / tự tạo lớp / tự tạo ticket / tự note-resolve = 0

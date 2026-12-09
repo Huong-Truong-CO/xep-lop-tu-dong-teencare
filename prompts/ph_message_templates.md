@@ -72,6 +72,16 @@ https://www.teencare.vn/dieukhoan
 - Nguyên văn CO đưa; dòng cuối là link điều khoản dịch vụ (chỗ CO ghi «gắn link điều khoản dịch vụ»).
 - Sau khi gửi → dừng deal lịch, lên **ticket Intercom MỚI** (tìm/gắn contact bằng **SĐT HS**; mô tả: **mã HS + chi tiết vấn đề**), ticket type **«Hoàn phí trong giai đoạn chưa xếp lớp»** (**không chọn Assignee / Team inbox** – Intercom tự chuyển theo ticket type) → ticket «Xếp lớp tự động» hiện tại: **note lại thông tin, gồm việc đã lên ticket mới (kèm id/link ticket mới), rồi RESOLVE** – không đổi type ticket xếp lớp; không tự trả lời thêm về học phí / quyền lợi (rule STT 71).
 
+## P09 + ticket «Mở lớp KNS» – Lớp KNS full, PH không nhận lớp khác (CO bổ sung 09/12, rule STT 74)
+Điều kiện: lớp KNS đúng khối ở khung PH muốn đã full 10/10 (tính cả bảo lưu), không còn lớp cùng khối trống ở khung đó, PH đã từ chối dứt khoát toàn bộ lớp cùng khối còn chỗ sau khi thuyết phục (P14). PH hay nói: «Con chỉ học được đúng giờ đó thôi» / «Mở lớp giờ đó cho con đi» (Q09).
+```
+Dạ cô hiểu rồi ạ, cô cảm ơn ba mẹ đã chia sẻ rõ lịch của con. Cô rất xin lỗi vì hiện chưa có lớp Kỹ năng sống còn trống phù hợp với khung {gio_PH}, mong ba mẹ thông cảm giúp cô ạ.
+Cô đã ghi nhận mong muốn của ba mẹ và chuyển bộ phận phụ trách xem xét, có thông tin cô sẽ báo lại ba mẹ ngay. Trong thời gian này, nếu con sắp xếp được 1 trong các lớp còn trống cô gửi trước đó, ba mẹ cứ nhắn cô để con được vào học sớm nhé ạ.
+```
+- Tin PH giữ nguyên P09 (không hứa mở lớp, không hứa ngày).
+- Sau khi gửi → lên **ticket Intercom MỚI** (tìm/gắn contact bằng **SĐT HS**; mô tả: **mã HS + khối, thứ + giờ PH muốn, lớp đã full (sĩ số), các khung đã đề xuất PH từ chối, đã gửi P09**), ticket type **«Mở lớp KNS»** (**không chọn Assignee / Team inbox** – Intercom tự chuyển theo ticket type).
+- Ticket «Xếp lớp tự động»: note gồm id/link ticket «Mở lớp KNS»; phần Mentor 1-1 vẫn xếp nếu đã chốt (tin chốt C01/C02 thiếu link KNS → need_check); resolve khi 1-1 xong hoặc không có 1-1, 1-1 còn deal thì chưa resolve. Dựng kế hoạch: `ke_hoach_mo_lop_kns` (`src/chuyen_ticket.py`).
+
 ## C01 / C02 – Tin chốt lịch: biến cần điền (nội dung mẫu: nguyên văn trong [`docs/kich_ban_nhan_tin.md`](../docs/kich_ban_nhan_tin.md), không sửa)
 - C01: HS khối 2-3 / 4-6 (link Thể chất lớp Kid); C02: HS khối 7-9 / 10-12 (link Thể chất lớp Teen, mỗi link kèm mã GV).
 - {HS}, {ma_HS}
@@ -90,3 +100,5 @@ https://www.teencare.vn/dieukhoan
 - `Đã nhắn PH mẫu M11 (kèm link điều khoản) - PH muốn hoàn phí / dừng học / khiếu nại (Sale, mentor) - chi tiết: <...> - đã lên ticket mới type «Hoàn phí trong giai đoạn chưa xếp lớp»: <id/link ticket mới> - không xếp lớp - resolve ticket này (rule STT 71)` → resolve ticket xếp lớp
 - `Trước giai đoạn deal lịch - thông tin <hoàn phí / dừng học / khiếu nại>: <chi tiết> - chưa nhắn PH, chưa lên ticket mới - hẹn 24h sau check lại` → không resolve, không nhắn PH (rule STT 73; bảo lưu không dùng mẫu này – STT 70)
 - `PH hỏi học phí / gói: <tóm tắt câu hỏi> - không trả lời, để Sale trả lời` (rule STT 43)
+- Mô tả ticket «Mở lớp KNS»: `Mã HS: <mã HS>` + `Chi tiết: PH cần mở lớp KNS khối <khối> - lịch PH muốn: <thứ giờ>` + `Lớp đã full ở khung này: <mã lớp> (10/10, gồm bảo lưu)` + `Các khung đã đề xuất, PH từ chối: <...>` + `Đã gửi PH tin P09`
+- `KNS khối <khối> - lịch PH muốn <thứ giờ>: lớp đã full, PH từ chối các lớp còn chỗ - đã gửi PH P09 - đã lên ticket mới type «Mở lớp KNS»: <id/link> - [Đã xếp lớp Mentor 1-1 <mã lớp> - tin chốt C01/C02 chờ lớp KNS (need_check) -] KNS theo dõi ở ticket «Mở lớp KNS» - resolve ticket này (rule STT 74)` (1-1 còn deal: `... - phần Mentor 1-1 đang deal, chưa resolve`)
